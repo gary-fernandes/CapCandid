@@ -22,6 +22,6 @@ export default function Dashboard({calendrier, total, entretiens, relances, acti
         <small>Réponse attendue le {dateFr(e.reponse_prevue)}</small></div><span className="pill warm">À relancer</span></div>)}
       {!relances.length && <p>Aucune relance en attente.</p>}
     </Panel>
-    <Panel title="Candidatures récentes" link={<a className="view-all" href="/candidatures"><Icon name="eye"/>Tout voir</a>}><Rows items={recentes} empty="Crée ta première candidature pour commencer le suivi."/></Panel></div>
+    <Panel title="Candidatures récentes" link={<a className="view-all" href="/candidatures" aria-label="Voir toutes les candidatures"><Icon name="eye"/></a>}><Rows items={recentes} empty="Crée ta première candidature pour commencer le suivi."/></Panel></div>
   </>;
 }
