@@ -25,7 +25,7 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
 
   await page.getByRole("link", {name:"+ Candidature"}).click();
   await page.getByLabel("Entreprise").fill("Studio Iris");
-  await page.getByLabel("Poste").fill("Développeur React");
+  await page.getByRole("textbox", {name:"Poste", exact:true}).fill("Développeur React");
   await page.getByRole("button", {name:"CDI", exact:true}).click();
   await expect(page.getByRole("complementary")).toContainText("Studio Iris");
   await page.getByRole("button", {name:"Continuer"}).click();
