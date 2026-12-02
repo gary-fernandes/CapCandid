@@ -1,11 +1,13 @@
 import React, {useState} from "react";
 import {Errors, Form, chemin, dateFr} from "./ui";
+import {UploadFields} from "./Documents";
 import useEntrance from "./useEntrance";
 
 const steps = [
   {name: "Le poste", hint: "Entreprise et opportunité", fields: ["entreprise", "poste", "contrat", "annonce"]},
   {name: "Les détails", hint: "Conditions et contact", fields: ["organisation", "lieu", "remuneration", "source", "contact"]},
-  {name: "Le suivi", hint: "Statut et prochaine action", fields: ["etape", "date_envoi", "action_a_faire", "action_prevue", "notes"]}
+  {name: "Le suivi", hint: "Statut et prochaine action", fields: ["etape", "date_envoi", "action_a_faire", "action_prevue", "notes"]},
+  {name: "Documents", hint: "Documents joints", fields: []}
 ];
 
 function Choices({label, field, values, data, update}) {
@@ -48,7 +50,7 @@ export default function CandidatureForm({title, candidature, etapes, errors}) {
     <a className="back-link" href={path}>‹ {candidature.id ? "Fiche candidature" : "Candidatures"}</a>
     <div className="top"><div><h1>{title}</h1><p>Commence par l’entreprise et le poste. Tu peux compléter le reste à ton rythme.</p></div></div>
     <div className="editor-grid">
-      <Form className="wizard panel" action={path} method={candidature.id ? "patch" : "post"}>
+      <Form className="wizard panel" encType="multipart/form-data" action={path} method={candidature.id ? "patch" : "post"}>
         {steps.flatMap(s => s.fields).map(key =>
           <input type="hidden" key={key} name={"candidature[" + key + "]"} value={data[key] || ""}/>)}
         <div className="wizard-steps" aria-label="Étapes de la candidature">
@@ -57,7 +59,7 @@ export default function CandidatureForm({title, candidature, etapes, errors}) {
         </div>
         <Errors errors={errors}/>
         <section key={step} ref={entrance} className="wizard-fields" aria-label={steps[step].name}>
-          <div className="step-heading"><small>Étape {step + 1} sur 3</small><h2>{steps[step].hint}</h2></div>
+          <div className="step-heading"><small>Étape {step + 1} sur {steps.length}</small><h2>{steps[step].hint}</h2></div>
           {step === 0 && <>
             <div className="field-pair">{input("entreprise", "Entreprise", {required:true, placeholder:"Ex. Studio Iris"})}
               {input("poste", "Poste", {required:true, placeholder:"Ex. Développeur Rails"})}</div>
@@ -79,10 +81,11 @@ export default function CandidatureForm({title, candidature, etapes, errors}) {
             <label>Notes personnelles<textarea {...binding("notes")} rows={3} placeholder="Ce qui te plaît, un point à clarifier…"/></label>
           </>}
         </section>
+        <div hidden={step !== 3} className="wizard-uploads"><UploadFields/></div>
         <div className="wizard-footer">
           {step > 0 ? <button type="button" className="text-button" onClick={() => setStep(step - 1)}>Précédent</button> : <a href={path}>Annuler</a>}
-          <div>{step < 2 && <button className="button" type="button" onClick={e => navigate(step + 1, e.currentTarget.form)}>Continuer</button>}
-            <button type="submit" className={step === 2 ? "button" : "save-early"}>Enregistrer</button></div>
+          <div>{step < steps.length - 1 && <button className="button" type="button" onClick={e => navigate(step + 1, e.currentTarget.form)}>Continuer</button>}
+            <button type="submit" className={step === steps.length - 1 ? "button" : "save-early"}>Enregistrer</button></div>
         </div>
       </Form>
       <Preview data={data}/>

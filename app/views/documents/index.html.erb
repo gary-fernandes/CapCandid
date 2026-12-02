@@ -1,0 +1,3 @@
+<%= react_page "documents", "Documents", candidature: fiche(@candidature),
+               pieces: @candidature.pieces_jointes.select(:id, :categorie, :nom).as_json(only: [:id, :categorie, :nom]),
+               errors: @candidature.errors.full_messages %>

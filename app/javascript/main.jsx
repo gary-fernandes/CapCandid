@@ -2,13 +2,14 @@ import useEntrance from "./useEntrance";
 import React from "react";
 import {createRoot} from "react-dom/client";
 import {Header} from "./ui";
+import Documents from "./Documents";
 import Dashboard from "./Dashboard";
 import {Liste, Fiche} from "./Candidatures";
 import CandidatureForm from "./CandidatureForm";
 import {EntretienForm, Compte} from "./Forms";
 
 const screens = {
-  dashboard: Dashboard, liste: Liste, fiche: Fiche,
+  dashboard: Dashboard, documents: Documents, liste: Liste, fiche: Fiche,
   candidature: CandidatureForm, entretien: EntretienForm,
   inscription: Compte, connexion: Compte
 };

@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   get "up", to: "rails/health#show"
   root "dashboard#index"
   resources :candidatures, except: :destroy do
+    resources :documents, only: %i[index create show destroy]
     resources :entretiens, only: %i[new create edit update]
   end
 end

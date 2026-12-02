@@ -33,9 +33,17 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await page.getByLabel("Lieu", {exact:true}).fill("Lyon");
   await page.getByRole("button", {name:"Continuer"}).click();
   await page.getByLabel("Notes personnelles").fill("Équipe produit à rencontrer");
+  await page.getByRole("button", {name:"Continuer"}).click();
+  await page.getByLabel("CV", {exact:true}).setInputFiles({
+    name:"cv-iris.pdf", mimeType:"application/pdf", buffer:Buffer.from("%PDF-1.4\n%%EOF")
+  });
+  await page.getByRole("button", {name:"Précédent"}).click();
   await page.getByRole("button", {name:"Enregistrer"}).click();
   await expect(page.getByText("Équipe produit à rencontrer")).toBeVisible();
   await expect(page.getByText("Lyon", {exact:true})).toBeVisible();
+  await page.getByRole("link", {name:"Documents", exact:true}).click();
+  await expect(page.getByRole("link", {name:"cv-iris.pdf"})).toBeVisible();
+  await page.getByRole("link", {name:"Fiche", exact:true}).click();
   await page.getByRole("link", {name:"+ Entretien"}).click();
   await page.getByLabel("Type d’entretien").fill("Technique");
   await page.getByLabel("Date et heure (Paris)").fill("2025-01-15T10:30");

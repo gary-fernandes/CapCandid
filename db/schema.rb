@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_160000) do
     t.index ["user_id"], name: "index_login_sessions_on_user_id"
   end
 
+  create_table "pieces_jointes", force: :cascade do |t|
+    t.bigint "candidature_id", null: false
+    t.string "categorie", null: false
+    t.string "nom", null: false
+    t.binary "contenu", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["candidature_id", "categorie"], name: "index_pieces_jointes_on_candidature_id_and_categorie", unique: true
+    t.index ["candidature_id"], name: "index_pieces_jointes_on_candidature_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -68,4 +79,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_160000) do
   add_foreign_key "candidatures", "users"
   add_foreign_key "entretiens", "candidatures"
   add_foreign_key "login_sessions", "users"
+  add_foreign_key "pieces_jointes", "candidatures"
 end

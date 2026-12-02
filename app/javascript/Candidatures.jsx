@@ -1,3 +1,4 @@
+import {DossierNav} from "./Documents";
 import React from "react";
 import {Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
 
@@ -15,6 +16,7 @@ export function Fiche({candidature: c, entretiens}) {
   return <><a href="/candidatures">Toutes les candidatures</a>
     <Heading title={c.entreprise} subtitle={c.etape}><a className="secondary" href={path+"/edit"}>Modifier</a></Heading>
     <p>{c.poste}</p>
+    <DossierNav id={c.id}/>
     {[c.contrat,c.organisation,c.lieu,c.remuneration,c.source,c.date_envoi,c.notes].some(Boolean) &&
       <Panel title="Détails de la candidature"><dl className="opportunity-details">
         {Object.entries({"Contrat":c.contrat,"Organisation":c.organisation,"Lieu":c.lieu,"Rémunération":c.remuneration,

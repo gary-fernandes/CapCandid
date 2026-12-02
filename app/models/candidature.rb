@@ -1,6 +1,7 @@
 class Candidature < ApplicationRecord
   ETAPES = ["Envoyée", "En entretien", "Offre", "Refus"].freeze
   belongs_to :user
+  has_many :pieces_jointes, class_name: "PieceJointe", dependent: :delete_all
   has_many :entretiens, dependent: :destroy
   validates :entreprise, :poste, presence: { message: "à renseigner" }
   validates :etape, inclusion: { in: ETAPES, message: "inconnue" }

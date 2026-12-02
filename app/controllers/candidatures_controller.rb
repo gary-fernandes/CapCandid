@@ -43,10 +43,14 @@ class CandidaturesController < ApplicationController
   end
 
   def enregistrer(vue)
-    if @candidature.save
-      redirect_to @candidature, notice: "Candidature enregistrée."
-    else
-      render vue, status: :unprocessable_entity
+    Candidature.transaction do
+      @candidature.save!
+      if params[:documents].present?
+        @candidature.with_lock { PieceJointe.enregistrer!(@candidature, params[:documents]) }
+      end
     end
+    redirect_to @candidature, notice: "Candidature enregistrée."
+  rescue ActiveRecord::RecordInvalid
+    render vue, status: :unprocessable_entity
   end
 end
