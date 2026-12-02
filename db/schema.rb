@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -32,6 +32,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_170000) do
     t.string "remuneration"
     t.date "date_envoi"
     t.text "notes"
+    t.text "texte_poste"
+    t.text "resume_poste"
+    t.string "competences_poste", default: [], null: false, array: true
+    t.integer "revision_poste", default: 0, null: false
     t.index ["user_id"], name: "index_candidatures_on_user_id"
   end
 

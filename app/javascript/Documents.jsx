@@ -4,11 +4,12 @@ import {Errors, Form, Heading, chemin} from "./ui";
 
 const categories = [["cv", "CV"], ["lettre", "Lettre de motivation"]];
 
-export function DossierNav({id, documents = false}) {
+export function DossierNav({id, active = "fiche"}) {
   const path = chemin(id);
   return <nav className="dossier-nav" aria-label={t("Rubriques de la candidature")}>
-    <a className={!documents ? "active" : ""} aria-current={!documents ? "page" : undefined} href={path}>{t("Fiche")}</a>
-    <a className={documents ? "active" : ""} aria-current={documents ? "page" : undefined} href={path + "/documents"}>{t("Documents")}</a>
+    <a className={active === "fiche" ? "active" : ""} aria-current={active === "fiche" ? "page" : undefined} href={path}>{t("Fiche")}</a>
+    <a className={active === "poste" ? "active" : ""} aria-current={active === "poste" ? "page" : undefined} href={path + "/fiche_poste"}>{t("Fiche de poste")}</a>
+    <a className={active === "documents" ? "active" : ""} aria-current={active === "documents" ? "page" : undefined} href={path + "/documents"}>{t("Documents")}</a>
   </nav>;
 }
 
@@ -33,7 +34,7 @@ export default function Documents({candidature: c, pieces, errors}) {
   const path = chemin(c.id) + "/documents";
   return <><a href="/candidatures">{t("Toutes les candidatures")}</a>
     <Heading title={c.entreprise} subtitle={c.poste}/>
-    <DossierNav id={c.id} documents/>
+    <DossierNav id={c.id} active="documents"/>
     <section className="panel"><h2>{t("Documents de cette candidature")}</h2>
       {!pieces.length && <p>{t("Aucun fichier ajouté pour le moment.")}</p>}
       {pieces.map(piece => <div className="row" key={piece.id}><div>

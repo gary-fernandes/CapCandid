@@ -55,3 +55,15 @@ Pour activer le déploiement, connecter le dépôt GitHub à un nouveau **Bluepr
 2. Enregistrer un débrief et une date de réponse passée. L’entreprise apparaît dans les relances.
 3. Renseigner la date du suivi traité. La relance disparaît, le débrief reste consultable.
 4. Ouvrir un autre compte pour présenter l’isolation des deux tableaux de bord.
+
+## Résumer une fiche de poste
+
+Dans une candidature, ouvrir **Fiche de poste**, coller l’annonce puis cliquer sur **Analyser la fiche**. Le texte, le mini-résumé et les compétences extraites sont enregistrés ensemble dans PostgreSQL. L’analyse suit la langue choisie dans Cap. Les compétences sont vérifiées dans le texte source.
+
+Le moteur tourne sur la même machine que Rails. Installer le serveur [llama.cpp](https://github.com/ggml-org/llama.cpp) et télécharger le fichier Q4_K_M du [modèle Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF). Démarrer le moteur avant la première analyse :
+
+```sh
+llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 3186 -c 16384 -np 1 --alias cap-local
+```
+
+Le téléchargement du modèle représente environ 1,1 Go. Une fois installé, il analyse les annonces hors ligne, sans compte fournisseur ni facturation à la requête. Une installation hébergée de Rails nécessite aussi un moteur d’inférence accessible sur sa propre boucle locale.

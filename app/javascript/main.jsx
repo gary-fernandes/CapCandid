@@ -5,12 +5,13 @@ import {createRoot} from "react-dom/client";
 import {Header} from "./ui";
 import Documents from "./Documents";
 import Dashboard from "./Dashboard";
+import FichePoste from "./FichePoste";
 import {Liste, Fiche} from "./Candidatures";
 import CandidatureForm from "./CandidatureForm";
 import {EntretienForm, Compte} from "./Forms";
 
 const screens = {
-  dashboard: Dashboard, documents: Documents, liste: Liste, fiche: Fiche,
+  dashboard: Dashboard, documents: Documents, liste: Liste, fiche: Fiche, fichePoste: FichePoste,
   candidature: CandidatureForm, entretien: EntretienForm,
   inscription: Compte, connexion: Compte
 };
