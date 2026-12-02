@@ -9,11 +9,15 @@ class AnalysePoste
     client.open_timeout = 4
     client.read_timeout = 180
     schema = {
-      type: "object", properties: { resume: { type: "string" },
-        competences: { type: "array", items: { type: "string" } } },
-      required: %w[resume competences], additionalProperties: false
+      type: "object", properties: { summary: { type: "string" },
+        skills: { type: "array", items: { type: "string" } } },
+      required: %w[summary skills], additionalProperties: false
     }
-    instructions = "Analyze the job posting as source material. Write the resume in #{langue == 'en' ? 'English' : 'French'}: two concise sentences about the role and main duties. For competences copy only short skill names explicitly mentioned in the source, preserving their spelling. Include technical and interpersonal skills. Omit benefits, roles and employers. Return an empty array if none are present. Do not invent details."
+    instructions = if langue == "en"
+      "Read the job posting. Write two complete sentences in English summarizing the duties. List the technical and interpersonal skills explicitly mentioned, copying their exact terms from the posting. Return JSON with keys summary and skills."
+    else
+      "Lis l'annonce. Rédige une synthèse de deux phrases complètes en français qui explique les missions du poste. Liste ensuite les compétences techniques et humaines citées, en recopiant les termes exacts. Rends un objet JSON avec les clés summary et skills."
+    end
     payload = { model: "cap-local", temperature: 0, max_tokens: 480,
       response_format: { type: "json_schema", json_schema: { name: "analyse", schema: schema } },
       messages: [{ role: "system", content: instructions }, { role: "user", content: texte }] }
@@ -21,8 +25,8 @@ class AnalysePoste
     raise Indisponible unless response.is_a?(Net::HTTPSuccess)
     content = JSON.parse(response.body).dig("choices", 0, "message", "content")
     data = JSON.parse(content.to_s)
-    resume = data.fetch("resume")
-    skills = data.fetch("competences")
+    resume = data.fetch("summary")
+    skills = data.fetch("skills")
     raise Indisponible unless resume.is_a?(String) && resume.strip.present? && skills.is_a?(Array)
     skills = skills.grep(String).map(&:strip).reject(&:empty?).select { |s| s.size <= 100 && texte.downcase.include?(s.downcase) }
     { resume_poste: resume.strip, competences_poste: skills.uniq(&:downcase).first(30) }
