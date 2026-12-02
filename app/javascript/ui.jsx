@@ -5,6 +5,10 @@ export const editEntretien = (c, e) => chemin(c) + "/entretiens/" + e + "/edit";
 
 export function Icon({name}) {
   const paths = {
+    folder: "M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v2H3z M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
+    eye: "M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+    previous: "M15 6l-6 6 6 6",
+    next: "M9 6l6 6-6 6",
     check: "M20 6 9 17l-5-5",
     calendar: "M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4 M12 12v5 M9.5 14.5h5",
     logout: "M10 4H4v16h6 M9 12h12 M16 7l5 5-5 5"

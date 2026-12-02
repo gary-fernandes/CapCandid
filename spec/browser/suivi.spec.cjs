@@ -23,7 +23,7 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await week.getByRole("button", {name:"Cette semaine"}).click();
   await expect(dates.first()).toHaveAttribute("datetime", monday);
 
-  await page.getByRole("link", {name:"+ Candidature"}).click();
+  await page.getByRole("link", {name:"Nouvelle candidature"}).click();
   await page.getByLabel("Entreprise").fill("Studio Iris");
   await page.getByRole("textbox", {name:"Poste", exact:true}).fill("Développeur React");
   await page.getByRole("button", {name:"CDI", exact:true}).click();

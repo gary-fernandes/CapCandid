@@ -514,7 +514,9 @@ a { color: #553b71; }
   min-height: 40px; min-width: 40px; padding: 5px 12px; font: inherit; font-weight: 600;
   color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
 }
-.week-controls button[aria-label] { font-size: 1.5rem; line-height: 1; }
+.week-controls button[aria-label] { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; }
+.view-all { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; text-decoration: none; }
+.view-all:hover { color: #372346; text-decoration: none; }
 .week-controls button:hover { background: #f0eafa; }
 button:focus-visible { outline: 3px solid #795baa; outline-offset: 3px; }
 .week-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }

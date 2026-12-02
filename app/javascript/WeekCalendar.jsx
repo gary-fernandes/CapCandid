@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from "react";
-import {dateFr, editEntretien} from "./ui";
+import {Icon, dateFr, editEntretien} from "./ui";
 import useEntrance from "./useEntrance";
 
 const weekdays = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
@@ -32,9 +32,9 @@ export default function WeekCalendar({today, events}) {
         <p aria-live="polite">{dateFr(monday, {day:"numeric",month:"long"})} – {dateFr(days[6])}</p>
       </div>
       <div className="week-controls">
-        <button aria-label="Semaine précédente" onClick={() => setOffset(n => n - 1)}>‹</button>
+        <button aria-label="Semaine précédente" onClick={() => setOffset(n => n - 1)}><Icon name="previous"/></button>
         <button onClick={() => setOffset(0)}>Cette semaine</button>
-        <button aria-label="Semaine suivante" onClick={() => setOffset(n => n + 1)}>›</button>
+        <button aria-label="Semaine suivante" onClick={() => setOffset(n => n + 1)}><Icon name="next"/></button>
       </div>
     </div>
     <div ref={animationRef} className="week-grid">

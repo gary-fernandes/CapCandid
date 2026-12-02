@@ -3,7 +3,7 @@ import React from "react";
 import {Icon, Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
 
 export function Liste({candidatures, etapes, recherche, etape}) {
-  return <><Heading title="Candidatures"><a className="button" href="/candidatures/new">+ Candidature</a></Heading>
+  return <><Heading title="Candidatures"><a className="button" href="/candidatures/new"><Icon name="folder"/>Nouvelle candidature</a></Heading>
     <form className="filters" action="/candidatures" method="get">
       <label>Entreprise ou poste<input type="search" name="q" defaultValue={recherche}/></label>
       <label>Étape<select name="etape" defaultValue={etape || ""}><option value="">Toutes</option>{etapes.map(v => <option key={v}>{v}</option>)}</select></label>
