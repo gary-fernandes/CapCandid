@@ -1,10 +1,10 @@
-# Cap · Suivi de candidatures
+# CapCandid · Suivi de candidatures
 
-Tableau de bord personnel en français, construit avec Ruby on Rails 8.1 et SQLite. Cap rassemble les entretiens à venir, les débriefs et les candidatures pour lesquelles une réponse se fait attendre.
+Cap aide à décider qui relancer et quel entretien préparer. Chaque compte dispose d’un agenda privé, d’une liste de candidatures et d’un historique de débriefs. Une réponse promise hier apparaît dans « À relancer » tant que le suivi reste ouvert.
 
-## Démarrage local
+## Lancer le projet
 
-Avec Ruby 3.3.8 (version testée) et Bundler, depuis la racine du projet (sous Windows, les commandes fonctionnent dans Ubuntu via WSL) :
+Utiliser Ruby 3.3.8, Bundler et PostgreSQL (version 18 testée). Le rôle PostgreSQL local doit pouvoir créer les bases de développement et de test. Par défaut, Rails utilise le socket local et le rôle du système. Pour une connexion par mot de passe, configurer les variables PostgreSQL `PGHOST`, `PGUSER` et `PGPASSWORD` dans le terminal.
 
 ```sh
 bundle install
@@ -12,26 +12,40 @@ bundle exec rails db:prepare
 bundle exec rails server
 ```
 
-Ouvrir http://localhost:3000. Les données restent dans `storage/development.sqlite3`, exclue de Git. Cette version est conçue pour un seul utilisateur en local. Les horaires sont affichés à l’heure de Paris.
+Ouvrir http://localhost:3000 et choisir **Créer mon compte**. Les entretiens s’affichent à l’heure de Paris. Les mots de passe sont hachés avec bcrypt. Une déconnexion révoque la session en base.
 
-## Démonstration en entretien
+## Essayer la démo ou récupérer ses données
 
-Pour ajouter quatre entreprises fictives, exécuter `DEMO=1 bundle exec rails db:seed` sous Linux, macOS ou WSL. Une deuxième exécution conserve les fiches existantes.
-
-1. Ouvrir la fiche Studio Mistral depuis « À relancer ».
-2. Relire le débrief, saisir la date du jour dans « Suivi traité le » et enregistrer. La relance disparaît du tableau.
-3. Créer une candidature puis ajouter un entretien futur. La candidature passe à « En entretien » et le rendez-vous apparaît dans l’agenda.
-
-Pour ton suivi quotidien, tu peux aussi saisir une prochaine action et sa date sur une candidature. Elle apparaît dans « Actions du jour » dès son échéance et peut être cochée depuis la fiche.
-
-## Fonctionnement
-
-Une candidature possède plusieurs entretiens. Chacun porte sa date, son débrief et sa propre échéance de réponse. Le dashboard calcule les relances à la lecture : l’échéance doit être passée, le suivi ouvert et la candidature encore active. Une offre ou un refus retire le dossier des relances et de l’agenda. La recherche combine entreprise ou poste et étape de candidature.
-
-## Tests
+Après l’inscription, remplacer l’adresse ci-dessous par celle du compte souhaité. Les quatre candidatures fictives sont facultatives.
 
 ```sh
-bundle exec rails test
+DEMO=1 DEMO_EMAIL='moi@example.com' bundle exec rails db:seed
 ```
 
-Les tests d’intégration couvrent le parcours candidature → entretien → débrief → relance traitée, la limite de date, les candidatures closes et la validation du lien d’annonce.
+Pour récupérer la version SQLite précédente, placer sa base dans `storage/development.sqlite3`, puis exécuter la commande suivante avec Python 3 installé. L’import lit la base d’origine, rattache les fiches et les entretiens au compte indiqué et valide toutes les écritures dans une transaction. Une seconde exécution pour ce compte conserve les fiches déjà importées.
+
+```sh
+CAP_EMAIL='moi@example.com' bundle exec rails cap:import_sqlite
+```
+
+## Vérifier le projet
+
+```sh
+RAILS_ENV=test bundle exec rails db:prepare
+bundle exec rspec
+```
+
+Les specs de requêtes couvrent l’inscription, la connexion, la déconnexion, l’isolation entre comptes et le parcours d’un entretien jusqu’à la relance traitée.
+
+## Intégration et livraison continues
+
+GitHub Actions prépare une base PostgreSQL isolée et exécute RSpec sur chaque pull request et chaque push sur `main`. Sur `main`, après les tests, le workflow livre une archive du code au téléchargement dans l’onglet **Actions** du dépôt.
+
+Pour activer le déploiement, connecter le dépôt GitHub à un nouveau **Blueprint** Render avec le fichier `render.yaml`. Celui-ci déclare le service Rails et sa base PostgreSQL, génère la clé de session et injecte la connexion à la base. Vérifier les conditions du plan choisi avant de créer les ressources. Après le premier déploiement, Render attend la réussite des contrôles GitHub sur `main` avant chaque mise à jour. Le démarrage applique les migrations et Render vérifie le point de santé `/up`.
+
+## Parcours de démonstration
+
+1. Créer une candidature puis programmer un entretien. Elle passe à l’étape « En entretien ».
+2. Enregistrer un débrief et une date de réponse passée. L’entreprise apparaît dans les relances.
+3. Renseigner la date du suivi traité. La relance disparaît, le débrief reste consultable.
+4. Ouvrir un autre compte pour présenter l’isolation des deux tableaux de bord.

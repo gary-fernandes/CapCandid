@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  get "connexion", to: "sessions#new"
+  post "connexion", to: "sessions#create"
+  delete "deconnexion", to: "sessions#destroy"
+  get "inscription", to: "registrations#new"
+  post "inscription", to: "registrations#create"
+  get "up", to: "rails/health#show"
   root "dashboard#index"
   resources :candidatures, except: :destroy do
     resources :entretiens, only: %i[new create edit update]

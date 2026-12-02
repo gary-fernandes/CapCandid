@@ -3,6 +3,6 @@
 <title><%= content_for(:title) || "Tableau de bord" %> · Cap</title>
 <%= csrf_meta_tags %><link rel="stylesheet" href="/cap.css"></head>
 <body><header><div class="bar"><%= link_to root_path, class: "brand", aria: {label: "Cap, accueil"} do %><span class="logo" aria-hidden="true">◒</span> cap<span class="branddot">.</span><% end %>
-<nav aria-label="Navigation principale"><%= link_to "Tableau de bord", root_path, class: ("active" if controller_name == "dashboard") %><%= link_to "Candidatures", candidatures_path, class: ("active" unless controller_name == "dashboard") %></nav>
-<span class="space">Espace personnel</span></div></header>
-<main><% if notice %><p role="status" class="notice"><%= notice %></p><% end %><%= yield %></main></body></html>
+<% if current_user %><nav aria-label="Navigation principale"><%= link_to "Tableau de bord", root_path, class: ("active" if controller_name == "dashboard") %><%= link_to "Candidatures", candidatures_path, class: ("active" unless controller_name == "dashboard") %></nav>
+<div class="space"><%= current_user.email %> <%= button_to "Déconnexion", deconnexion_path, method: :delete %></div><% end %></div></header>
+<main><% if alert %><p role="alert" class="notice"><%= alert %></p><% end %><% if notice %><p role="status" class="notice"><%= notice %></p><% end %><%= yield %></main></body></html>

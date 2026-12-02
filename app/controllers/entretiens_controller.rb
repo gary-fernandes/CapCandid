@@ -31,7 +31,7 @@ class EntretiensController < ApplicationController
   private
 
   def charger_candidature
-    @candidature = Candidature.find(params[:candidature_id])
+    @candidature = current_user.candidatures.find(params[:candidature_id])
   end
 
   def charger_entretien

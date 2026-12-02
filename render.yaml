@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: cap-suivi
+    runtime: ruby
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: bundle install
+    startCommand: bundle exec rails db:migrate && bundle exec rails server -b 0.0.0.0 -p $PORT
+    healthCheckPath: /up
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: BUNDLE_WITHOUT
+        value: development:test
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cap-postgres
+          property: connectionString
+
+databases:
+  - name: cap-postgres
+    plan: free
+    ipAllowList: []

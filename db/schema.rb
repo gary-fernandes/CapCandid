@@ -10,7 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "candidatures", force: :cascade do |t|
     t.string "entreprise", null: false
     t.string "poste", null: false
@@ -21,6 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
     t.datetime "updated_at", null: false
     t.string "action_a_faire"
     t.date "action_prevue"
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_candidatures_on_user_id"
   end
 
   create_table "entretiens", force: :cascade do |t|
@@ -37,5 +42,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
     t.index ["debut"], name: "index_entretiens_on_debut"
   end
 
+  create_table "login_sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_login_sessions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "password_digest", null: false
+    t.datetime "legacy_imported_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
+  end
+
+  add_foreign_key "candidatures", "users"
   add_foreign_key "entretiens", "candidatures"
+  add_foreign_key "login_sessions", "users"
 end

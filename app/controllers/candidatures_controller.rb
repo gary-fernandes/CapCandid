@@ -2,10 +2,10 @@ class CandidaturesController < ApplicationController
   before_action :charger, only: %i[show edit update]
 
   def index
-    @candidatures = Candidature.order(updated_at: :desc)
+    @candidatures = current_user.candidatures.order(updated_at: :desc)
     if params[:q].present?
       terme = ActiveRecord::Base.sanitize_sql_like(params[:q].strip)
-      @candidatures = @candidatures.where("entreprise LIKE ? ESCAPE '\\' OR poste LIKE ? ESCAPE '\\'", "%#{terme}%", "%#{terme}%")
+      @candidatures = @candidatures.where("entreprise ILIKE ? ESCAPE '\\' OR poste ILIKE ? ESCAPE '\\'", "%#{terme}%", "%#{terme}%")
     end
     @candidatures = @candidatures.where(etape: params[:etape]) if params[:etape].present?
   end
@@ -15,11 +15,11 @@ class CandidaturesController < ApplicationController
   end
 
   def new
-    @candidature = Candidature.new
+    @candidature = current_user.candidatures.new
   end
 
   def create
-    @candidature = Candidature.new(champs)
+    @candidature = current_user.candidatures.new(champs)
     enregistrer(:new)
   end
 
@@ -34,7 +34,7 @@ class CandidaturesController < ApplicationController
   private
 
   def charger
-    @candidature = Candidature.find(params[:id])
+    @candidature = current_user.candidatures.find(params[:id])
   end
 
   def champs

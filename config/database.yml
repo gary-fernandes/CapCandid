@@ -1,9 +1,13 @@
 default: &default
-  adapter: sqlite3
-  timeout: 5000
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
 development:
   <<: *default
-  database: storage/development.sqlite3
+  database: cap_tracker_development
 test:
   <<: *default
-  database: storage/test.sqlite3
+  database: cap_tracker_test
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
