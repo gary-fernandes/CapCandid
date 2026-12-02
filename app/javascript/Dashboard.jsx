@@ -5,7 +5,7 @@ import {Heading, Panel, Rows, chemin, editEntretien, dateFr} from "./ui";
 export default function Dashboard({calendrier, total, entretiens, relances, actions, recentes, aujourd_hui}) {
   const next = entretiens[0];
   return <>
-    <Heading title="Tableau de bord" subtitle={dateFr(aujourd_hui, {dateStyle:"full"})}><a className="button" href="/candidatures/new">＋ Candidature</a></Heading>
+    <Heading title="Tableau de bord" subtitle={dateFr(aujourd_hui, {dateStyle:"full"})}><a className="button" href="/candidatures/new">+ Candidature</a></Heading>
     <section className="hero"><div className="orbit" aria-hidden="true"><i/><b/></div>{next && <div className="hero-date" aria-hidden="true"><span>{dateFr(next.debut,{month:"short"})}</span><b>{dateFr(next.debut,{day:"2-digit"})}</b></div>}<div className="hero-copy">
       <p className="eyebrow">Prochain entretien</p>
       {next ? <><h2><a href={chemin(next.candidature_id)}>{next.entreprise}</a></h2><p>{next.poste}</p>

@@ -23,11 +23,11 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await week.getByRole("button", {name:"Cette semaine"}).click();
   await expect(dates.first()).toHaveAttribute("datetime", monday);
 
-  await page.getByRole("link", {name:"＋ Candidature"}).click();
+  await page.getByRole("link", {name:"+ Candidature"}).click();
   await page.getByLabel("Entreprise").fill("Studio Iris");
   await page.getByLabel("Poste").fill("Développeur React");
   await page.getByRole("button", {name:"Enregistrer"}).click();
-  await page.getByRole("link", {name:"＋ Entretien"}).click();
+  await page.getByRole("link", {name:"+ Entretien"}).click();
   await page.getByLabel("Type d’entretien").fill("Technique");
   await page.getByLabel("Date et heure (Paris)").fill("2025-01-15T10:30");
   await page.getByLabel("Questions posées").fill("Comment organiser les composants ?");

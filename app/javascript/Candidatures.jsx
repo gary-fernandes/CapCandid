@@ -2,7 +2,7 @@ import React from "react";
 import {Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
 
 export function Liste({candidatures, etapes, recherche, etape}) {
-  return <><Heading title="Candidatures"><a className="button" href="/candidatures/new">＋ Candidature</a></Heading>
+  return <><Heading title="Candidatures"><a className="button" href="/candidatures/new">+ Candidature</a></Heading>
     <form className="filters" action="/candidatures" method="get">
       <label>Entreprise ou poste<input type="search" name="q" defaultValue={recherche}/></label>
       <label>Étape<select name="etape" defaultValue={etape || ""}><option value="">Toutes</option>{etapes.map(v => <option key={v}>{v}</option>)}</select></label>
@@ -19,7 +19,7 @@ export function Fiche({candidature: c, entretiens}) {
       <Form action={path} method="patch"><input type="hidden" name="candidature[action_a_faire]" value=""/>
         <input type="hidden" name="candidature[action_prevue]" value=""/><button>Marquer comme faite</button></Form></Panel>}
     <Panel title="Coordonnées et annonce"><p>Contact · {c.contact || "À renseigner"}</p>{c.annonce && <a href={c.annonce}>Consulter l’annonce</a>}</Panel>
-    <Panel title="Entretiens" link={<a className="button" href={path+"/entretiens/new"}>＋ Entretien</a>}>
+    <Panel title="Entretiens" link={<a className="button" href={path+"/entretiens/new"}>+ Entretien</a>}>
       {!entretiens.length && <p>Aucun entretien enregistré.</p>}
       {entretiens.map(e => <article key={e.id}>
         <p className="eyebrow">{dateFr(e.debut,{dateStyle:"long",timeStyle:"short"})}</p><h3>{e.format_entretien}</h3>
