@@ -1,4 +1,9 @@
 const english = {
+  "Mon compte": "My account",
+  "Profil": "Profile",
+  "Paramètres": "Settings",
+  "Thème": "Theme",
+  "Fermer": "Close",
   "Le poste": "The role",
   "Entreprise et opportunité": "Company and role",
   "Les détails": "Details",

@@ -56,6 +56,7 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await relances.getByRole("link", {name:"Studio Iris"}).click();
   await page.getByLabel("Suivi traité le").fill("2025-01-21");
   await page.getByRole("button", {name:"Enregistrer"}).click();
+  await page.getByRole("button", {name:"Mon compte"}).click();
   await page.getByRole("button", {name:"Déconnexion"}).click();
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", {exact:true}).fill(password);

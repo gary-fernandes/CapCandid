@@ -704,3 +704,28 @@ html[data-theme=dark] {
   [data-stage="Offre"] { --stage-ink: #b8e4c9; --stage-tint: #294438; }
   [data-stage="Refus"] { --stage-ink: #ffc3ce; --stage-tint: #50323b; }
 }
+.language-picker { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; height: 40px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: #f7f3fa; }
+.language-picker svg:first-child { border-radius: 3px; }
+.language-picker svg:last-of-type { width: 14px; }
+.language-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.language-picker:focus-within { outline: 3px solid #9a6be6; outline-offset: 3px; }
+.account-menu { position: relative; }
+.preferences .avatar-trigger { border-radius: 50%; background: #e9ddf3; color: #523367; }
+.account-actions, .account-panel { background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 26px #20152625; }
+.account-actions { position: absolute; z-index: 4; right: 0; top: calc(100% + 8px); min-width: 175px; padding: 5px; }
+.account-actions button, .preferences .account-panel button { width: auto; }
+.account-actions button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: transparent; border: 0; }
+.account-actions button:hover { background: #f2eaf8; }
+.account-actions form { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+.account-panel { width: min(360px,90vw); padding: 24px; }
+.account-panel::backdrop { background: #20152766; }
+.account-panel h2,.account-panel label { margin-bottom: 16px; }
+.account-panel p { overflow-wrap: anywhere; }
+.account-panel form { margin-top: 20px; }
+html[data-theme=dark] :is(.account-actions,.account-panel,.language-picker) { background: var(--surface); }
+html[data-theme=dark] .account-actions button { background: transparent; }
+html[data-theme=dark] .account-actions button:hover { background: var(--control); }
+@media(max-width:650px) {
+  .bar nav { order: 1; width: 100%; }
+  .bar .preferences { margin-left: auto; }
+}
