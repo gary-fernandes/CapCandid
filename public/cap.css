@@ -587,11 +587,39 @@ button:focus-visible { outline: 3px solid #795baa; outline-offset: 3px; }
   .wizard-steps button span { margin: 0; }
   .preview-cover { height: 100px; }
 }
-.dossier-nav { margin: 16px 0; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.dossier-nav {
+  margin: 16px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d5c9df;
+}
 .upload-fields { display: grid; gap: 16px; }
 .upload-fields p { color: #665c70; margin: 0; }
 .upload-fields label { border: 1px dashed #aa94b6; background: #faf7fc; border-radius: 12px; padding: 14px; }
-.upload-fields input { width: 100%; }
+.upload-fields input[type=file] {
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #d5c9df;
+  border-radius: 10px;
+  color: #594c63;
+  font-weight: 400;
+  cursor: pointer;
+}
+.upload-fields input::file-selector-button {
+  margin-inline-end: 10px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #e9def4;
+  color: #492e5b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.upload-fields input:hover::file-selector-button,
+.upload-fields input:focus-visible::file-selector-button {
+  background: #dac6eb;
+}
 .wizard-uploads { padding: 0 clamp(18px,3vw,34px) 24px; }
 .wizard-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
 @media(max-width:480px) { .wizard-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } }

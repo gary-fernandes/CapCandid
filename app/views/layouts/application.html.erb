@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
     <title><%= content_for(:title) %> · Cap</title>
-    <link rel="stylesheet" href="/cap.css">
+    <link rel="stylesheet" href="/cap.css?v=<%= Rails.root.join('public/cap.css').mtime.to_i %>">
     <script defer src="/build/cap.js?v=<%= Rails.root.join('public/build/cap.js').mtime.to_i if Rails.root.join('public/build/cap.js').file? %>"></script>
   </head>
   <body>
