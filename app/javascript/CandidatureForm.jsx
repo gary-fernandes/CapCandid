@@ -24,7 +24,7 @@ function Preview({data: c}) {
     <div className="preview-body">
       <p className="eyebrow">Aperçu de ta fiche</p>
       <h2>{c.entreprise || "Ton entreprise"}</h2><p>{c.poste || "Intitulé du poste"}</p>
-      <span className="preview-stage">{c.etape}</span>
+      <span className="preview-stage" data-stage={c.etape}>{c.etape}</span>
       {conditions.length > 0 && <p className="preview-details">{conditions.join(" · ")}</p>}
       {c.action_a_faire && <div className="preview-next"><small>Prochaine action</small><strong>{c.action_a_faire}</strong>
         {c.action_prevue && <small>{dateFr(c.action_prevue)}</small>}</div>}

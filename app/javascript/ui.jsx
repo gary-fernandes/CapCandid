@@ -3,6 +3,15 @@ import React from "react";
 export const chemin = id => "/candidatures/" + id;
 export const editEntretien = (c, e) => chemin(c) + "/entretiens/" + e + "/edit";
 
+export function Icon({name}) {
+  const paths = {
+    check: "M20 6 9 17l-5-5",
+    calendar: "M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4 M12 12v5 M9.5 14.5h5",
+    logout: "M10 4H4v16h6 M9 12h12 M16 7l5 5-5 5"
+  };
+  return <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
+}
+
 export function dateFr(value, options = {dateStyle: "long"}) {
   if (!value) return "";
   return new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", ...options}).format(new Date(value));
@@ -30,7 +39,7 @@ export function Rows({items, empty}) {
   return items.map(c => <div className="row" key={c.id}>
     <span aria-hidden="true" className={"avatar tone" + c.id % 3}>{c.entreprise.slice(0,2).toUpperCase()}</span>
     <div className="grow"><b><a href={chemin(c.id)}>{c.entreprise}</a></b><small>{c.poste}</small></div>
-    <span className="pill">{c.etape}</span>
+    <span className="pill" data-stage={c.etape}>{c.etape}</span>
   </div>);
 }
 
@@ -44,6 +53,6 @@ export function Header({email, screen}) {
     {email && <><nav aria-label="Navigation principale">
       <a className={screen === "dashboard" ? "active" : ""} href="/">Tableau de bord</a>
       <a className={screen !== "dashboard" ? "active" : ""} href="/candidatures">Candidatures</a>
-    </nav><div className="space">{email}<Form action="/deconnexion" method="delete"><button>Déconnexion</button></Form></div></>}
+    </nav><div className="space">{email}<Form action="/deconnexion" method="delete"><button className="logout-button" aria-label="Déconnexion" title="Déconnexion"><Icon name="logout"/></button></Form></div></>}
   </div></header>;
 }

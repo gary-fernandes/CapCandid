@@ -1,6 +1,6 @@
 import {DossierNav} from "./Documents";
 import React from "react";
-import {Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
+import {Icon, Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
 
 export function Liste({candidatures, etapes, recherche, etape}) {
   return <><Heading title="Candidatures"><a className="button" href="/candidatures/new">+ Candidature</a></Heading>
@@ -14,7 +14,7 @@ export function Liste({candidatures, etapes, recherche, etape}) {
 export function Fiche({candidature: c, entretiens}) {
   const path = chemin(c.id);
   return <><a href="/candidatures">Toutes les candidatures</a>
-    <Heading title={c.entreprise} subtitle={c.etape}><a className="secondary" href={path+"/edit"}>Modifier</a></Heading>
+    <Heading title={c.entreprise} subtitle={<span data-stage={c.etape}>{c.etape}</span>}><a className="secondary" href={path+"/edit"}>Modifier</a></Heading>
     <p>{c.poste}</p>
     <DossierNav id={c.id}/>
     {[c.contrat,c.organisation,c.lieu,c.remuneration,c.source,c.date_envoi,c.notes].some(Boolean) &&
@@ -25,9 +25,9 @@ export function Fiche({candidature: c, entretiens}) {
       </dl></Panel>}
     {c.action_a_faire && <Panel title="Prochaine action"><p>{c.action_a_faire} {dateFr(c.action_prevue)}</p>
       <Form action={path} method="patch"><input type="hidden" name="candidature[action_a_faire]" value=""/>
-        <input type="hidden" name="candidature[action_prevue]" value=""/><button>Marquer comme faite</button></Form></Panel>}
+        <input type="hidden" name="candidature[action_prevue]" value=""/><button className="complete-action"><Icon name="check"/>Marquer comme faite</button></Form></Panel>}
     <Panel title="Coordonnées et annonce"><p>Contact · {c.contact || "À renseigner"}</p>{c.annonce && <a href={c.annonce}>Consulter l’annonce</a>}</Panel>
-    <Panel title="Entretiens" link={<a className="button" href={path+"/entretiens/new"}>+ Entretien</a>}>
+    <Panel title="Entretiens" link={<a className="button" href={path+"/entretiens/new"}><Icon name="calendar"/>Ajouter un entretien</a>}>
       {!entretiens.length && <p>Aucun entretien enregistré.</p>}
       {entretiens.map(e => <article key={e.id}>
         <p className="eyebrow">{dateFr(e.debut,{dateStyle:"long",timeStyle:"short"})}</p><h3>{e.format_entretien}</h3>

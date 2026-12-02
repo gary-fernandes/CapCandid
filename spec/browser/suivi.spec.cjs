@@ -44,7 +44,7 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await page.getByRole("link", {name:"Documents", exact:true}).click();
   await expect(page.getByRole("link", {name:"cv-iris.pdf"})).toBeVisible();
   await page.getByRole("link", {name:"Fiche", exact:true}).click();
-  await page.getByRole("link", {name:"+ Entretien"}).click();
+  await page.getByRole("link", {name:"Ajouter un entretien"}).click();
   await page.getByLabel("Type d’entretien").fill("Technique");
   await page.getByLabel("Date et heure (Paris)").fill("2025-01-15T10:30");
   await page.getByLabel("Questions posées").fill("Comment organiser les composants ?");

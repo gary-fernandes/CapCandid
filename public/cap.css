@@ -471,7 +471,7 @@ nav a {
 .auth h1 { font-size: 2.4rem; margin-bottom: 24px; }
 .auth .form { margin-bottom: 18px; }
 .bar .space { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.space button { font: inherit; background: transparent; color: inherit; border: 0; cursor: pointer; text-decoration: underline; }
+.space button { font: inherit; background: transparent; color: inherit; border: 0; cursor: pointer; }
 
 /* Ink, apricot and lilac carry through the schedule and account screens. */
 :root {
@@ -623,3 +623,25 @@ button:focus-visible { outline: 3px solid #795baa; outline-offset: 3px; }
 .wizard-uploads { padding: 0 clamp(18px,3vw,34px) 24px; }
 .wizard-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
 @media(max-width:480px) { .wizard-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+nav a:hover, a.button:hover, a.secondary:hover, a.meeting:hover,
+button:hover, input[type=submit]:hover, [role=button]:hover { text-decoration: none; }
+nav a:hover, a.secondary:hover { background-color: #e8def2; }
+a.button, .complete-action, .space .logout-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.complete-action, .space .logout-button {
+  min-height: 40px; border-radius: 9px; cursor: pointer;
+}
+.complete-action {
+  padding: 8px 14px; border: 1px solid #a9ccba; background: #e7f3eb;
+  color: #23583e; font: inherit; font-weight: 600;
+}
+.complete-action:hover { background: #d3eadc; }
+.space .logout-button { width: 40px; background: #f4eff8; border: 1px solid #dfd4e7; color: #543c65; }
+.space .logout-button:hover { background: #e9dff0; }
+[data-stage="Envoyée"] { --stage-ink: #275b94; --stage-tint: #e8effb; }
+[data-stage="En entretien"] { --stage-ink: #72438d; --stage-tint: #f0e7f8; }
+[data-stage="Offre"] { --stage-ink: #246443; --stage-tint: #e3f2e8; }
+[data-stage="Refus"] { --stage-ink: #993e4a; --stage-tint: #f9e8ea; }
+[data-stage] { color: var(--stage-ink); }
+.pill[data-stage], .preview-stage[data-stage] { background: var(--stage-tint); }
