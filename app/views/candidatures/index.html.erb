@@ -1,0 +1,3 @@
+<% content_for :title, "Candidatures" %><div class="top"><h1>Candidatures</h1><%= link_to "＋ Candidature", new_candidature_path, class: "button" %></div>
+<%= form_with url: candidatures_path, method: :get, class: "filters" do |f| %><label>Entreprise ou poste<%= f.search_field :q, value: params[:q] %></label><label>Étape<%= f.select :etape, Candidature::ETAPES, {include_blank: "Toutes", selected: params[:etape]} %></label><%= f.submit "Filtrer" %><%= link_to "Réinitialiser", candidatures_path %><% end %>
+<section class="panel"><%= render partial: "ligne", collection: @candidatures, as: :c %><% if @candidatures.empty? %><p>Aucune candidature à afficher.</p><% end %></section>

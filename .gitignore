@@ -1,0 +1,7 @@
+/.bundle/
+/storage/*.sqlite3*
+/tmp/
+/log/
+/vendor/bundle/
+/.env
+/config/master.key

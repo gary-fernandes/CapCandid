@@ -1,0 +1,10 @@
+fr:
+  errors:
+    format: "%{attribute} %{message}"
+  activerecord:
+    attributes:
+      candidature:
+        annonce: "Lien de l’annonce"
+      entretien:
+        debut: "Date et heure"
+        format_entretien: "Type d’entretien"
