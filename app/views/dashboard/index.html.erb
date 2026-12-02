@@ -1,3 +1,3 @@
-<%= react_page "dashboard", "Tableau de bord", total: @total, entretiens: agenda(@entretiens),
+<%= react_page "dashboard", "Tableau de bord", calendrier: @calendrier, total: @total, entretiens: agenda(@entretiens),
                relances: agenda(@relances), actions: @actions.map { |c| fiche(c) },
                recentes: @recentes.map { |c| fiche(c) }, aujourd_hui: Date.current %>

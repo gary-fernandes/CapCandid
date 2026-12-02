@@ -12,6 +12,17 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await page.getByRole("button", {name:"Créer mon compte"}).click();
   await expect(page.getByRole("heading", {name:"Tableau de bord"})).toBeVisible();
 
+  const week = page.getByRole("region", {name: "Agenda de la semaine"});
+  const dates = week.locator("h3 time");
+  await expect(dates).toHaveCount(7);
+  const monday = await dates.first().getAttribute("datetime");
+  expect(new Date(monday).getUTCDay()).toBe(1);
+  expect(new Date(await dates.last().getAttribute("datetime")).getUTCDay()).toBe(0);
+  await week.getByRole("button", {name:"Semaine suivante"}).click();
+  await expect(dates.first()).not.toHaveAttribute("datetime", monday);
+  await week.getByRole("button", {name:"Cette semaine"}).click();
+  await expect(dates.first()).toHaveAttribute("datetime", monday);
+
   await page.getByRole("link", {name:"＋ Candidature"}).click();
   await page.getByLabel("Entreprise").fill("Studio Iris");
   await page.getByLabel("Poste").fill("Développeur React");

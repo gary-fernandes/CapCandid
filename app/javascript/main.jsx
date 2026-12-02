@@ -1,3 +1,4 @@
+import useEntrance from "./useEntrance";
 import React from "react";
 import {createRoot} from "react-dom/client";
 import {Header} from "./ui";
@@ -12,8 +13,9 @@ const screens = {
 };
 
 function App({screen, title, email, alert, notice, props}) {
+  const entrance = useEntrance(screen);
   const Screen = screens[screen];
-  return <><Header email={email} screen={screen}/><main>
+  return <><Header email={email} screen={screen}/><main ref={entrance}>
     {alert && <p role="alert" className="notice">{alert}</p>}
     {notice && <p role="status" className="notice">{notice}</p>}
     <Screen {...props} title={title} screen={screen}/>

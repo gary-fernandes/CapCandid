@@ -472,3 +472,76 @@ nav a {
 .auth .form { margin-bottom: 18px; }
 .bar .space { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
 .space button { font: inherit; background: transparent; color: inherit; border: 0; cursor: pointer; text-decoration: underline; }
+
+/* Ink, apricot and lilac carry through the schedule and account screens. */
+:root {
+  --ink: #322948;
+  --line: #e2dce7;
+  color: #312a3a;
+  background: #f7f5fa;
+}
+body { background: radial-gradient(ellipse at 87% 3%, #eee7fb 0, transparent 36rem); }
+header { background: #fffdfefa; }
+.logo, nav .active, .secondary { background: #ece5fc; color: #453260; }
+.branddot, .eyebrow { color: #715586; }
+a { color: #553b71; }
+.hero {
+  background: linear-gradient(108deg, #302441 10%, #573a69 72%, #795881);
+  border-radius: 20px;
+  min-height: 165px;
+}
+.hero .eyebrow { color: #ffd2ab; }
+.hero .time { color: #f1e7f6; }
+.orbit { right: 4%; opacity: .48; }
+.hero-date {
+  position: absolute; right: 11%; top: 50%; transform: translateY(-50%) rotate(9deg);
+  width: 92px; border-radius: 13px; overflow: hidden; background: #fff7ec; color: #412e48;
+  text-align: center; box-shadow: 6px 6px 0 #38224583;
+}
+.hero-date span { display: block; background: #ffca9d; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .82rem; padding: 3px; }
+.hero-date b { display: block; font: 2.8rem/1.35 Georgia, serif; }
+.metrics section { border-radius: 14px; }
+.metrics section:nth-child(1) { background: #ede6f8; border-color: #dfd3ed; }
+.metrics section:nth-child(2) { background: #e5f1ed; border-color: #d3e6dc; }
+.metrics section:nth-child(3) { background: #ffeddd; border-color: #f0dccb; }
+.panel { box-shadow: 0 4px 18px #3c234907; }
+.calendar { padding: clamp(16px, 2.4vw, 28px); }
+.calendar-head, .week-controls { display: flex; align-items: center; gap: .5rem; }
+.calendar-head { justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
+.calendar-head h2 { font: 600 1.45rem/1.25 "Segoe UI", sans-serif; letter-spacing: -.045em; margin: 0; }
+.calendar-head p { margin: 4px 0 0; color: #685e73; }
+.week-controls button {
+  min-height: 40px; min-width: 40px; padding: 5px 12px; font: inherit; font-weight: 600;
+  color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 9px; cursor: pointer;
+}
+.week-controls button[aria-label] { font-size: 1.5rem; line-height: 1; }
+.week-controls button:hover { background: #f0eafa; }
+button:focus-visible { outline: 3px solid #795baa; outline-offset: 3px; }
+.week-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }
+.week-day { min-height: 140px; border-radius: 10px; background: #f7f5f9; padding: 9px; }
+.week-day:nth-last-child(-n+2) { background: #f2eef4; }
+.week-day.is-today { background: #eee6fb; box-shadow: inset 0 0 0 1px #bda7d6; }
+.week-day h3 { margin: 0 0 9px; display: flex; flex-direction: column; align-items: flex-start; }
+.week-day h3 span { font-size: .82rem; color: #675a70; font-weight: 600; }
+.week-day h3 time { font: 1.55rem/1.3 Georgia, serif; }
+.is-today h3 time { color: #653e8d; font-weight: bold; }
+.day-events { display: grid; gap: 5px; }
+.meeting { display: grid; gap: 1px; border-left: 3px solid #875a9d; background: #e3d6ef; color: #392447; border-radius: 5px; text-decoration: none; padding: 5px 7px; overflow-wrap: anywhere; }
+.meeting span, .meeting time { font-size: .8rem; }
+.meeting time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.meeting strong { font-size: .91rem; }
+.button:hover, input[type=submit]:hover { background: #563c6a; }
+@media (prefers-reduced-motion: no-preference) {
+  .button, .meeting, .week-controls button { transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease; }
+  .button:hover, .meeting:hover { transform: translateY(-2px); box-shadow: 0 4px 10px #38274921; }
+  .week-controls button:active { transform: scale(.94); }
+}
+@media (max-width: 740px) {
+  .week-grid { grid-template-columns: 1fr; gap: 3px; }
+  .week-day { display: grid; grid-template-columns: 100px 1fr; align-items: start; min-height: 42px; }
+  .week-day h3 { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 5px; margin: 0 9px 0 0; }
+  .week-day h3 time { font-size: 1.1rem; }
+  .hero-date { width: 58px; right: 14px; }
+  .hero-date b { font-size: 1.7rem; }
+  .hero-copy { max-width: calc(100% - 60px); }
+}
