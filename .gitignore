@@ -5,3 +5,7 @@
 /vendor/bundle/
 /.env
 /config/master.key
+
+/node_modules/
+/public/build/
+/test-results/

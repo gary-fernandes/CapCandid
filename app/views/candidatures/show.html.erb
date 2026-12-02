@@ -1,7 +1,2 @@
-<% content_for :title, @candidature.entreprise %><%= link_to "Toutes les candidatures", candidatures_path %><div class="top"><div><p class="eyebrow"><%= @candidature.etape %></p><h1><%= @candidature.entreprise %></h1><p><%= @candidature.poste %></p></div><%= link_to "Modifier", edit_candidature_path(@candidature), class: "secondary" %></div>
-<section class="panel"><% if @candidature.action_a_faire.present? %><h2>Prochaine action</h2><p><%= @candidature.action_a_faire %> <%= date_fr(@candidature.action_prevue) if @candidature.action_prevue %></p><%= button_to "Marquer comme faite", candidature_path(@candidature), method: :patch, params: { candidature: { action_a_faire: "", action_prevue: "" } } %><hr><% end %><h2>Coordonnées et annonce</h2><p>Contact · <%= @candidature.contact.presence || "À renseigner" %></p><% if @candidature.annonce.present? %><%= link_to "Consulter l’annonce", @candidature.annonce %><% end %></section>
-<section class="panel"><div class="heading"><h2>Entretiens</h2><%= link_to "＋ Entretien", new_candidature_entretien_path(@candidature), class: "button" %></div>
-<% if @entretiens.empty? %><p>Aucun entretien enregistré.</p><% end %>
-<% @entretiens.each do |e| %><article><p class="eyebrow"><%= date_fr(e.debut) %> · <%= e.debut.strftime("%H:%M") %></p><h3><%= e.format_entretien %></h3>
-<% if e.questions.present? %><b>Questions posées</b><%= simple_format(e.questions) %><% end %><% if e.a_revoir.present? %><b>Points à retravailler</b><%= simple_format(e.a_revoir) %><% end %>
-<% if e.suivi_termine %><p>Suivi traité le <%= date_fr(e.suivi_termine) %></p><% elsif e.reponse_prevue %><p>Réponse attendue le <%= date_fr(e.reponse_prevue) %></p><% end %><%= link_to "Modifier l’entretien et le débrief", edit_candidature_entretien_path(@candidature,e) %></article><% end %></section>
+<%= react_page "fiche", @candidature.entreprise, candidature: fiche(@candidature),
+               entretiens: @entretiens.map { |e| rendez_vous(e) } %>

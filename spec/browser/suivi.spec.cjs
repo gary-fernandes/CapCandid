@@ -1,0 +1,40 @@
+const {test, expect} = require("@playwright/test");
+const {randomUUID} = require("node:crypto");
+
+test("inscription, candidature, débrief et reconnexion", async ({page}) => {
+  const email = randomUUID() + "@example.test";
+  const password = "Mot de passe pour le test";
+  await page.goto("/");
+  await page.getByRole("link", {name: "Créer mon compte"}).click();
+  await page.getByLabel("Adresse e-mail").fill(email);
+  await page.getByLabel("Mot de passe (12 caractères minimum)", {exact:true}).fill(password);
+  await page.getByLabel("Confirmer le mot de passe").fill(password);
+  await page.getByRole("button", {name:"Créer mon compte"}).click();
+  await expect(page.getByRole("heading", {name:"Tableau de bord"})).toBeVisible();
+
+  await page.getByRole("link", {name:"＋ Candidature"}).click();
+  await page.getByLabel("Entreprise").fill("Studio Iris");
+  await page.getByLabel("Poste").fill("Développeur React");
+  await page.getByRole("button", {name:"Enregistrer"}).click();
+  await page.getByRole("link", {name:"＋ Entretien"}).click();
+  await page.getByLabel("Type d’entretien").fill("Technique");
+  await page.getByLabel("Date et heure (Paris)").fill("2025-01-15T10:30");
+  await page.getByLabel("Questions posées").fill("Comment organiser les composants ?");
+  await page.getByLabel("Date de réponse promise").fill("2025-01-20");
+  await page.getByRole("button", {name:"Enregistrer"}).click();
+  await expect(page.getByText("Comment organiser les composants ?")).toBeVisible();
+  await page.getByRole("link", {name:"Tableau de bord"}).click();
+  const relances = page.locator("section.panel").filter({has:page.getByRole("heading", {name:"À relancer"})});
+  await relances.getByRole("link", {name:"Studio Iris"}).click();
+  await page.getByLabel("Suivi traité le").fill("2025-01-21");
+  await page.getByRole("button", {name:"Enregistrer"}).click();
+  await page.getByRole("button", {name:"Déconnexion"}).click();
+  await page.getByLabel("Adresse e-mail").fill(email);
+  await page.getByLabel("Mot de passe", {exact:true}).fill(password);
+  await page.getByRole("button", {name:"Se connecter"}).click();
+  await expect(page.getByText("Aucune relance en attente.")).toBeVisible();
+  await page.getByRole("link", {name:"Candidatures", exact:true}).click();
+  await page.getByLabel("Entreprise ou poste").fill("iris");
+  await page.getByRole("button", {name:"Filtrer"}).click();
+  await expect(page.getByRole("link", {name:"Studio Iris"})).toBeVisible();
+});

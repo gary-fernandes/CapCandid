@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= content_for(:title) || "Tableau de bord" %> · Cap</title>
-<%= csrf_meta_tags %><link rel="stylesheet" href="/cap.css"></head>
-<body><header><div class="bar"><%= link_to root_path, class: "brand", aria: {label: "Cap, accueil"} do %><span class="logo" aria-hidden="true">◒</span> cap<span class="branddot">.</span><% end %>
-<% if current_user %><nav aria-label="Navigation principale"><%= link_to "Tableau de bord", root_path, class: ("active" if controller_name == "dashboard") %><%= link_to "Candidatures", candidatures_path, class: ("active" unless controller_name == "dashboard") %></nav>
-<div class="space"><%= current_user.email %> <%= button_to "Déconnexion", deconnexion_path, method: :delete %></div><% end %></div></header>
-<main><% if alert %><p role="alert" class="notice"><%= alert %></p><% end %><% if notice %><p role="status" class="notice"><%= notice %></p><% end %><%= yield %></main></body></html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <title><%= content_for(:title) %> · Cap</title>
+    <link rel="stylesheet" href="/cap.css">
+    <script defer src="/build/cap.js?v=<%= Rails.root.join('public/build/cap.js').mtime.to_i if Rails.root.join('public/build/cap.js').file? %>"></script>
+  </head>
+  <body>
+    <%= yield %>
+    <div id="cap"></div>
+    <noscript>Active JavaScript pour ouvrir CapCandid.</noscript>
+  </body>
+</html>

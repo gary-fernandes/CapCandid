@@ -1,0 +1,16 @@
+{
+  "name": "capcandid",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app/javascript/main.jsx --bundle --minify --outfile=public/build/cap.js --define:process.env.NODE_ENV=\\\"production\\\"",
+    "dev": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,5 +1,0 @@
-<%= form_with model: @candidature, class: "panel form" do |f| %><%= render "shared/errors", record: @candidature %>
-<label>Entreprise<%= f.text_field :entreprise, required: true %></label><label>Poste<%= f.text_field :poste, required: true %></label><label>Étape<%= f.select :etape, Candidature::ETAPES %></label><label>Contact<%= f.text_field :contact %></label><label>Lien de l’annonce<%= f.url_field :annonce, placeholder: "https://…" %></label>
-<label>Prochaine action<%= f.text_field :action_a_faire, placeholder: "Envoyer mes disponibilités" %></label>
-<label>Action prévue le<%= f.date_field :action_prevue %></label>
-<div class="actions"><%= f.submit "Enregistrer" %><%= link_to "Annuler", @candidature.persisted? ? @candidature : candidatures_path %></div><% end %>

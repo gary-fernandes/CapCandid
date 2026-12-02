@@ -4,9 +4,13 @@ Cap aide à décider qui relancer et quel entretien préparer. Chaque compte dis
 
 ## Lancer le projet
 
-Utiliser Ruby 3.3.8, Bundler et PostgreSQL (version 18 testée). Le rôle PostgreSQL local doit pouvoir créer les bases de développement et de test. Par défaut, Rails utilise le socket local et le rôle du système. Pour une connexion par mot de passe, configurer les variables PostgreSQL `PGHOST`, `PGUSER` et `PGPASSWORD` dans le terminal.
+Le front utilise React et JSX. Rails transmet à chaque écran les données du compte connecté et traite les formulaires avec la session et la protection CSRF. Les composants sont dans `app/javascript`. Pendant le développement, `npm run dev` recompile les modifications.
+
+Utiliser Node.js 22 avec npm, Ruby 3.3.8, Bundler et PostgreSQL (version 18 testée). Le rôle PostgreSQL local doit pouvoir créer les bases de développement et de test. Par défaut, Rails utilise le socket local et le rôle du système. Pour une connexion par mot de passe, configurer les variables PostgreSQL `PGHOST`, `PGUSER` et `PGPASSWORD` dans le terminal.
 
 ```sh
+npm ci
+npm run build
 bundle install
 bundle exec rails db:prepare
 bundle exec rails server
@@ -33,9 +37,11 @@ CAP_EMAIL='moi@example.com' bundle exec rails cap:import_sqlite
 ```sh
 RAILS_ENV=test bundle exec rails db:prepare
 bundle exec rspec
+npx playwright install --with-deps chromium
+npx playwright test
 ```
 
-Les specs de requêtes couvrent l’inscription, la connexion, la déconnexion, l’isolation entre comptes et le parcours d’un entretien jusqu’à la relance traitée.
+Le test navigateur vérifie la saisie des formulaires React, le débrief, la relance et la reconnexion sur une base de test. Les specs de requêtes couvrent l’inscription, la connexion, la déconnexion, l’isolation entre comptes et le parcours d’un entretien jusqu’à la relance traitée.
 
 ## Intégration et livraison continues
 

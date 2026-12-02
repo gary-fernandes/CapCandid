@@ -28,11 +28,18 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cap_tracker_test
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
       - run: bundle exec rails db:prepare
       - run: bundle exec rspec
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
       - name: Préparer la livraison
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: git archive --format=zip --prefix=cap/ -o cap-rails.zip HEAD

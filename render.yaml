@@ -5,7 +5,7 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: checksPass
-    buildCommand: bundle install
+    buildCommand: bundle install && npm ci --include=dev && npm run build
     startCommand: bundle exec rails db:migrate && bundle exec rails server -b 0.0.0.0 -p $PORT
     healthCheckPath: /up
     envVars:

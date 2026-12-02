@@ -1,1 +1,1 @@
-<% content_for :title, "Nouvel entretien" %><div class="top"><div><p class="eyebrow"><%= @candidature.entreprise %></p><h1>Nouvel entretien</h1></div></div><%= render "form" %>
+<%= react_page "entretien", "Nouvel entretien", candidature: fiche(@candidature), entretien: rendez_vous(@entretien), errors: @entretien.errors.full_messages %>

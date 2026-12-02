@@ -3,6 +3,10 @@ require "rails_helper"
 RSpec.describe "Suivi de candidature", type: :request do
   let(:user) { User.create!(email: "dev@example.test", password: "Ma phrase de test 57") }
 
+  def page_props
+    JSON.parse(Nokogiri::HTML(response.body).at_css("#cap-page").text).fetch("props")
+  end
+
   before { post connexion_path, params: { email: user.email, password: "Ma phrase de test 57" } }
 
   it "enchaîne candidature, entretien, débrief et relance traitée" do
@@ -15,10 +19,10 @@ RSpec.describe "Suivi de candidature", type: :request do
     follow_redirect!
     expect(response.body).to include("Pourquoi Ruby ?")
     get root_path
-    expect(response.body).to include('class="pill warm"')
+    expect(page_props.fetch("relances").pluck("id")).to eq([e.id])
     patch candidature_entretien_path(c, e), params: { entretien: { suivi_termine: Date.current } }
     get root_path
-    expect(response.body).not_to include('class="pill warm"')
+    expect(page_props.fetch("relances")).to be_empty
     get candidatures_path, params: { q: "acm", etape: "En entretien" }
     expect(response.body).to include("Acme")
   end
@@ -37,6 +41,6 @@ RSpec.describe "Suivi de candidature", type: :request do
   it "affiche une erreur pour un lien d’annonce invalide" do
     post candidatures_path, params: { candidature: { entreprise: "Acme", poste: "Dev", annonce: "lien incorrect" } }
     expect(response).to have_http_status(:unprocessable_entity)
-    expect(response.body).to include('role="alert"')
+    expect(page_props.fetch("errors")).to be_present
   end
 end

@@ -1,0 +1,24 @@
+import React from "react";
+import {createRoot} from "react-dom/client";
+import {Header} from "./ui";
+import Dashboard from "./Dashboard";
+import {Liste, Fiche} from "./Candidatures";
+import {CandidatureForm, EntretienForm, Compte} from "./Forms";
+
+const screens = {
+  dashboard: Dashboard, liste: Liste, fiche: Fiche,
+  candidature: CandidatureForm, entretien: EntretienForm,
+  inscription: Compte, connexion: Compte
+};
+
+function App({screen, title, email, alert, notice, props}) {
+  const Screen = screens[screen];
+  return <><Header email={email} screen={screen}/><main>
+    {alert && <p role="alert" className="notice">{alert}</p>}
+    {notice && <p role="status" className="notice">{notice}</p>}
+    <Screen {...props} title={title} screen={screen}/>
+  </main></>;
+}
+
+const page = JSON.parse(document.getElementById("cap-page").textContent);
+createRoot(document.getElementById("cap")).render(<App {...page}/>);

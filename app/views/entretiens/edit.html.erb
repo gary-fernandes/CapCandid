@@ -1,1 +1,1 @@
-<% content_for :title, "Entretien et débrief" %><div class="top"><div><p class="eyebrow"><%= @candidature.entreprise %></p><h1>Entretien et débrief</h1></div></div><%= render "form" %>
+<%= react_page "entretien", "Entretien et débrief", candidature: fiche(@candidature), entretien: rendez_vous(@entretien), errors: @entretien.errors.full_messages %>

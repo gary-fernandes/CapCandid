@@ -1,1 +1,1 @@
-<% content_for :title, "Modifier la candidature" %><div class="top"><div><h1>Modifier la candidature</h1></div></div><%= render "form" %>
+<%= react_page "candidature", "Modifier la candidature", candidature: fiche(@candidature), etapes: Candidature::ETAPES, errors: @candidature.errors.full_messages %>

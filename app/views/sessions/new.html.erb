@@ -1,10 +1,1 @@
-<% content_for :title, "Connexion" %>
-<section class="panel auth">
-  <h1>Connexion</h1>
-  <%= form_with url: connexion_path, class: "form" do |f| %>
-    <label>Adresse e-mail<%= f.email_field :email, value: params[:email], autocomplete: "username", required: true %></label>
-    <label>Mot de passe<%= f.password_field :password, autocomplete: "current-password", required: true %></label>
-    <%= f.submit "Se connecter" %>
-  <% end %>
-  <p>Première visite ? <%= link_to "Créer mon compte", inscription_path %></p>
-</section>
+<%= react_page "connexion", "Connexion", adresse: params[:email] %>
