@@ -647,3 +647,60 @@ a.button, .complete-action, .space .logout-button {
 [data-stage="Refus"] { --stage-ink: #993e4a; --stage-tint: #f9e8ea; }
 [data-stage] { color: var(--stage-ink); }
 .pill[data-stage], .preview-stage[data-stage] { background: var(--stage-tint); }
+
+.preferences { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.space + .preferences { margin-left: 0; }
+.preferences select, .preferences button {
+  min-height: 40px; border: 1px solid var(--line); border-radius: 9px;
+  background: #f7f3fa; color: var(--ink); font: inherit; cursor: pointer;
+}
+.preferences select { font-size: .9rem; }
+.preferences button { width: 40px; display: grid; place-items: center; }
+.bar { flex-wrap: wrap; row-gap: 6px; }
+.week-day h3 span::first-letter { text-transform: uppercase; }
+@media (max-width: 700px) {
+  .bar { padding-block: 8px; }
+  .bar .space { margin-left: 0; overflow-wrap: anywhere; min-width: 0; }
+  .space + .preferences { margin-left: auto; }
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #f3ebfa; --line: #52475d; --surface: #28232e;
+  --control: #342d3b; --accent: #e0bdf5; --muted: #c8bccf;
+  color: var(--ink); background: #19161d;
+}
+html[data-theme=dark] {
+  body { background: radial-gradient(ellipse at 87% 3%, #312539, transparent 36rem); }
+  header, .panel, .candidate-preview { background: var(--surface); }
+  a, .branddot, .eyebrow, .step-heading small, .view-all:hover { color: var(--accent); }
+  .hero a { color: white; }
+  .hero .eyebrow { color: #ffd2ab; }
+  .row b a, .brand { color: var(--ink); }
+  small, .space, .row small, .calendar-head p, .week-day h3 span,
+  .application-editor .top p, .opportunity-details dt, .upload-fields p { color: var(--muted); }
+  input, select, textarea, .choices button, .save-early, .text-button, .week-controls button,
+  .preferences button, .preferences select, .space .logout-button, .upload-fields input[type=file] {
+    background: var(--control); color: var(--ink); border-color: #685b72;
+  }
+  input::placeholder, textarea::placeholder { color: #b6aabb; }
+  .button, input[type=submit] { background: #d7b8ee; color: #302137; }
+  .button:hover, input[type=submit]:hover { background: #e9d1f7; }
+  nav a, .wizard-steps button { color: var(--muted); }
+  .logo, nav .active, nav a:hover, .secondary, a.secondary:hover, .preferences button:hover,
+  .space .logout-button:hover, .week-controls button:hover, .wizard-steps button span,
+  .upload-fields input::file-selector-button { background: #493853; color: #f6e8ff; }
+  .metrics section:nth-child(1), .tone1 { background: #3a2d49; border-color: #554260; }
+  .metrics section:nth-child(2), .complete-action, .notice { background: #263d36; border-color: #446756; color: #d1f0df; }
+  .metrics section:nth-child(3), .pill.warm, .tone2 { background: #433325; border-color: #62503e; color: #ffddbb; }
+  .week-day, .wizard-steps, .upload-fields label, .avatar:not(.tone1):not(.tone2) { background: #322c39; }
+  .week-day:nth-last-child(-n+2) { background: #302935; }
+  .week-day.is-today, .meeting, .choices button[aria-pressed=true], .wizard-steps [aria-current] { background: #4a3558; color: #f2e5fc; }
+  .is-today h3 time { color: #efd4ff; }
+  .complete-action:hover { background: #365044; }
+  .dossier-nav, .wizard-fields input, .wizard-fields select, .wizard-fields textarea { border-color: var(--line); }
+  [data-stage="Envoyée"] { --stage-ink: #b7d7ff; --stage-tint: #2c405b; }
+  [data-stage="En entretien"] { --stage-ink: #ead0ff; --stage-tint: #483456; }
+  [data-stage="Offre"] { --stage-ink: #b8e4c9; --stage-tint: #294438; }
+  [data-stage="Refus"] { --stage-ink: #ffc3ce; --stage-tint: #50323b; }
+}

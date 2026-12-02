@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="<%= cookies[:cap_lang] == "en" ? "en" : "fr" %>" data-theme="<%= cookies[:cap_theme] == "dark" ? "dark" : "light" %>">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,6 @@
   <body>
     <%= yield %>
     <div id="cap"></div>
-    <noscript>Active JavaScript pour ouvrir CapCandid.</noscript>
+    <noscript><%= cookies[:cap_lang] == "en" ? "Enable JavaScript to open CapCandid." : "Active JavaScript pour ouvrir CapCandid." %></noscript>
   </body>
 </html>

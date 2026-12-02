@@ -1,8 +1,16 @@
 fr:
   errors:
     format: "%{attribute} %{message}"
+    messages:
+      blank: "à renseigner"
+      confirmation: "ne correspond pas au mot de passe"
+      password_too_long: "doit contenir au maximum 72 octets"
   activerecord:
     attributes:
+      user:
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+        password_confirmation: "Confirmation"
       candidature:
         annonce: "Lien de l’annonce"
       entretien:

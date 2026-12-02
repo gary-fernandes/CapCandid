@@ -66,3 +66,20 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await page.getByRole("button", {name:"Filtrer"}).click();
   await expect(page.getByRole("link", {name:"Studio Iris"})).toBeVisible();
 });
+
+test("les préférences suivent la navigation et préservent la saisie", async ({page}) => {
+  await page.goto("/connexion");
+  await page.getByLabel("Adresse e-mail").fill("draft@example.test");
+  await page.getByLabel("Langue").selectOption("en");
+  await expect(page.getByLabel("Email address")).toHaveValue("draft@example.test");
+  await page.getByRole("button", {name:"Dark mode"}).click();
+  await page.getByRole("link", {name:"Create account"}).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("heading", {name:"Create account"})).toBeVisible();
+  await page.getByRole("button", {name:"Light mode"}).click();
+  await page.getByLabel("Language").selectOption("fr");
+  await expect(page.getByRole("heading", {name:"Créer mon compte"})).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});

@@ -1,7 +1,7 @@
 class SessionsController < ApplicationController
   skip_before_action :exiger_connexion, only: %i[new create]
   rate_limit to: 15, within: 3.minutes, only: :create,
-             with: -> { render plain: "Réessaie dans quelques minutes.", status: :too_many_requests }
+             with: -> { render plain: (cookies[:cap_lang] == "en" ? "Try again in a few minutes." : "Réessaie dans quelques minutes."), status: :too_many_requests }
 
   def new
     redirect_to root_path if current_user

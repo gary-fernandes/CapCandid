@@ -1,5 +1,6 @@
+import {t} from "./i18n";
 import useEntrance from "./useEntrance";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Header} from "./ui";
 import Documents from "./Documents";
@@ -15,12 +16,29 @@ const screens = {
 };
 
 function App({screen, title, email, alert, notice, props}) {
+  const [language, setLanguage] = useState(document.documentElement.lang);
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  const pageTitle = screen === "fiche" ? title : t(title);
+  useEffect(() => { document.title = pageTitle + " · Cap"; }, [pageTitle]);
+
+  function changeLanguage(value) {
+    document.documentElement.lang = value;
+    document.cookie = "cap_lang=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax";
+    setLanguage(value);
+  }
+
+  function changeTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    document.cookie = "cap_theme=" + next + "; Path=/; Max-Age=31536000; SameSite=Lax";
+    setTheme(next);
+  }
   const entrance = useEntrance(screen);
   const Screen = screens[screen];
-  return <><Header email={email} screen={screen}/><main ref={entrance}>
-    {alert && <p role="alert" className="notice">{alert}</p>}
-    {notice && <p role="status" className="notice">{notice}</p>}
-    <Screen {...props} title={title} screen={screen}/>
+  return <><Header email={email} screen={screen} language={language} theme={theme} changeLanguage={changeLanguage} changeTheme={changeTheme}/><main ref={entrance}>
+    {alert && <p role="alert" className="notice">{t(alert)}</p>}
+    {notice && <p role="status" className="notice">{t(notice)}</p>}
+    <Screen {...props} title={pageTitle} screen={screen}/>
   </main></>;
 }
 
