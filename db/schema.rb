@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
     t.string "action_a_faire"
     t.date "action_prevue"
     t.bigint "user_id", null: false
+    t.string "contrat"
+    t.string "organisation"
+    t.string "lieu"
+    t.string "source"
+    t.string "remuneration"
+    t.date "date_envoi"
+    t.text "notes"
     t.index ["user_id"], name: "index_candidatures_on_user_id"
   end
 

@@ -26,7 +26,16 @@ test("inscription, candidature, débrief et reconnexion", async ({page}) => {
   await page.getByRole("link", {name:"+ Candidature"}).click();
   await page.getByLabel("Entreprise").fill("Studio Iris");
   await page.getByLabel("Poste").fill("Développeur React");
+  await page.getByRole("button", {name:"CDI", exact:true}).click();
+  await expect(page.getByRole("complementary")).toContainText("Studio Iris");
+  await page.getByRole("button", {name:"Continuer"}).click();
+  await page.getByRole("button", {name:"Hybride"}).click();
+  await page.getByLabel("Lieu", {exact:true}).fill("Lyon");
+  await page.getByRole("button", {name:"Continuer"}).click();
+  await page.getByLabel("Notes personnelles").fill("Équipe produit à rencontrer");
   await page.getByRole("button", {name:"Enregistrer"}).click();
+  await expect(page.getByText("Équipe produit à rencontrer")).toBeVisible();
+  await expect(page.getByText("Lyon", {exact:true})).toBeVisible();
   await page.getByRole("link", {name:"+ Entretien"}).click();
   await page.getByLabel("Type d’entretien").fill("Technique");
   await page.getByLabel("Date et heure (Paris)").fill("2025-01-15T10:30");

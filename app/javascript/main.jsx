@@ -4,7 +4,8 @@ import {createRoot} from "react-dom/client";
 import {Header} from "./ui";
 import Dashboard from "./Dashboard";
 import {Liste, Fiche} from "./Candidatures";
-import {CandidatureForm, EntretienForm, Compte} from "./Forms";
+import CandidatureForm from "./CandidatureForm";
+import {EntretienForm, Compte} from "./Forms";
 
 const screens = {
   dashboard: Dashboard, liste: Liste, fiche: Fiche,

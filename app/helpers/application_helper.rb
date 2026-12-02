@@ -7,7 +7,8 @@ module ApplicationHelper
   end
 
   def fiche(c)
-    c.slice(:id, :entreprise, :poste, :etape, :contact, :annonce, :action_a_faire, :action_prevue)
+    c.slice(:id, :entreprise, :poste, :etape, :contact, :annonce, :action_a_faire, :action_prevue,
+      :contrat, :organisation, :lieu, :source, :remuneration, :date_envoi, :notes)
   end
 
   def rendez_vous(e)

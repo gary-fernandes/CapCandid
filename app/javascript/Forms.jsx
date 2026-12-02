@@ -9,18 +9,6 @@ function Actions({cancel}) {
   return <div className="actions"><input type="submit" value="Enregistrer"/><a href={cancel}>Annuler</a></div>;
 }
 
-export function CandidatureForm({title, candidature: c, etapes, errors}) {
-  const path = c.id ? chemin(c.id) : "/candidatures";
-  const field = key => ({name: "candidature["+key+"]", defaultValue: c[key] || ""});
-  return <><Heading title={title}/><Form className="panel form" action={path} method={c.id ? "patch" : "post"}>
-    <Errors errors={errors}/><Field label="Entreprise" {...field("entreprise")} required/>
-    <Field label="Poste" {...field("poste")} required/>
-    <label>Étape<select {...field("etape")}>{etapes.map(e => <option key={e}>{e}</option>)}</select></label>
-    <Field label="Contact" {...field("contact")}/><Field label="Lien de l’annonce" type="url" {...field("annonce")}/>
-    <Field label="Prochaine action" {...field("action_a_faire")}/><Field label="Action prévue le" type="date" {...field("action_prevue")}/>
-    <Actions cancel={path}/></Form></>;
-}
-
 export function EntretienForm({title, candidature: c, entretien: e, errors}) {
   const path = chemin(c.id);
   const field = key => ({name: "entretien["+key+"]", defaultValue: e[key] || ""});

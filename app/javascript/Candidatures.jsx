@@ -15,6 +15,12 @@ export function Fiche({candidature: c, entretiens}) {
   return <><a href="/candidatures">Toutes les candidatures</a>
     <Heading title={c.entreprise} subtitle={c.etape}><a className="secondary" href={path+"/edit"}>Modifier</a></Heading>
     <p>{c.poste}</p>
+    {[c.contrat,c.organisation,c.lieu,c.remuneration,c.source,c.date_envoi,c.notes].some(Boolean) &&
+      <Panel title="Détails de la candidature"><dl className="opportunity-details">
+        {Object.entries({"Contrat":c.contrat,"Organisation":c.organisation,"Lieu":c.lieu,"Rémunération":c.remuneration,
+          "Source":c.source,"Date de candidature":dateFr(c.date_envoi),"Notes personnelles":c.notes}).filter(([,v]) => v)
+          .map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl></Panel>}
     {c.action_a_faire && <Panel title="Prochaine action"><p>{c.action_a_faire} {dateFr(c.action_prevue)}</p>
       <Form action={path} method="patch"><input type="hidden" name="candidature[action_a_faire]" value=""/>
         <input type="hidden" name="candidature[action_prevue]" value=""/><button>Marquer comme faite</button></Form></Panel>}

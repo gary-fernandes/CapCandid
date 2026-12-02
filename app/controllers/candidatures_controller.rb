@@ -38,7 +38,8 @@ class CandidaturesController < ApplicationController
   end
 
   def champs
-    params.require(:candidature).permit(:entreprise, :poste, :etape, :contact, :annonce, :action_a_faire, :action_prevue)
+    params.require(:candidature).permit(:entreprise, :poste, :etape, :contact, :annonce, :action_a_faire, :action_prevue,
+      :contrat, :organisation, :lieu, :source, :remuneration, :date_envoi, :notes)
   end
 
   def enregistrer(vue)
