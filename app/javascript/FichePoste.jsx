@@ -1,7 +1,8 @@
 import React, {useState} from "react";
 import {t} from "./i18n";
 import {DossierNav} from "./Documents";
-import {Heading, Panel, chemin} from "./ui";
+import {Heading, chemin} from "./ui";
+import AnalyseEnregistree from "./AnalyseEnregistree";
 
 const messages = {
   longueur: "Colle entre 30 et 12 000 caractères.",
@@ -30,7 +31,10 @@ export default function FichePoste({candidature, analyse}) {
       });
       if (response.redirected) { setError("session"); return; }
       const data = await response.json();
-      if (response.ok) { setResultat(data); setTexte(data.texte_poste); }
+      if (response.ok) {
+        setResultat(data);
+        window.location.assign(chemin(candidature.id) + "#analyse-poste");
+      }
       else { setError(data.erreur || "erreur"); }
     } catch { setError("erreur"); }
     finally { setPending(false); }
@@ -50,11 +54,7 @@ export default function FichePoste({candidature, analyse}) {
         {error && <p className="notice" role="alert">{t(messages[error] || messages.erreur)}</p>}
       </form>
     </section>
-    {resultat.resume_poste && <Panel title={t("Dernière analyse enregistrée")}>
+    <AnalyseEnregistree analyse={resultat}>
       {texte.trim() !== resultat.texte_poste && <p>{t("Le texte a changé depuis cette analyse.")}</p>}
-      <h3>{t("En bref")}</h3><p>{resultat.resume_poste}</p>
-      <h3>{t("Compétences demandées")}</h3>
-      {resultat.competences_poste.length ? <ul className="skill-list">{resultat.competences_poste.map(s => <li key={s}>{s}</li>)}</ul> :
-        <p>{t("Aucune compétence explicite repérée.")}</p>}
-    </Panel>}</>;
+    </AnalyseEnregistree></>;
 }

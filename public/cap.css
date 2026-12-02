@@ -732,3 +732,9 @@ html[data-theme=dark] .account-actions button:hover { background: var(--control)
 .skill-list { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; }
 .skill-list li { padding:.28rem .7rem; border:1px solid var(--line); border-radius:1rem; overflow-wrap:anywhere; }
 .form button:disabled { opacity:.65; cursor:default; }
+.analyse-poste { border-inline-start: 4px solid #9777ad; scroll-margin-top: 16px; }
+.analyse-poste .resume-poste { max-width: 76ch; line-height: 1.65; margin: 0 0 18px; }
+.analyse-poste h3 { font-size: 1rem; }
+.analyse-poste .skill-list { margin: 8px 0 0; }
+.analyse-poste .skill-list li { background: #f0e9f6; color: #4a3558; }
+html[data-theme=dark] .analyse-poste .skill-list li { background: #493853; color: #f6e8ff; }

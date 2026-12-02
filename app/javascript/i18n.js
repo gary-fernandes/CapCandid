@@ -1,4 +1,6 @@
 const english = {
+  "Résumé du poste": "Role summary",
+  "Voir le texte original": "View original text",
   "Fiche de poste": "Job description",
   "Texte de l’annonce": "Job posting text",
   "Colle ici les missions et le profil recherché…": "Paste the duties and requirements here…",

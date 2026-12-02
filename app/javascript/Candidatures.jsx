@@ -1,5 +1,6 @@
 import {t} from "./i18n";
 import {DossierNav} from "./Documents";
+import AnalyseEnregistree from "./AnalyseEnregistree";
 import React from "react";
 import {Icon, Heading, Panel, Form, Rows, chemin, editEntretien, dateFr} from "./ui";
 
@@ -12,12 +13,13 @@ export function Liste({candidatures, etapes, recherche, etape}) {
     </form><section className="panel"><Rows items={candidatures} empty={t("Aucune candidature à afficher.")}/></section></>;
 }
 
-export function Fiche({candidature: c, entretiens}) {
+export function Fiche({candidature: c, entretiens, analyse}) {
   const path = chemin(c.id);
   return <><a href="/candidatures">{t("Toutes les candidatures")}</a>
     <Heading title={c.entreprise} subtitle={<span data-stage={c.etape}>{t(c.etape)}</span>}><a className="secondary" href={path+"/edit"}>{t("Modifier")}</a></Heading>
     <p>{c.poste}</p>
     <DossierNav id={c.id}/>
+    <AnalyseEnregistree analyse={analyse} link={<a href={path + "/fiche_poste"}>{t("Voir le texte original")}</a>}/>
     {[c.contrat,c.organisation,c.lieu,c.remuneration,c.source,c.date_envoi,c.notes].some(Boolean) &&
       <Panel title={t("Détails de la candidature")}><dl className="opportunity-details">
         {Object.entries({"Contrat":t(c.contrat),"Organisation":t(c.organisation),"Lieu":c.lieu,"Rémunération":c.remuneration,

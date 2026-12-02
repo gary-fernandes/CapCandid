@@ -1,2 +1,3 @@
 <%= react_page "fiche", @candidature.entreprise, candidature: fiche(@candidature),
+               analyse: @candidature.slice(:resume_poste, :competences_poste),
                entretiens: @entretiens.map { |e| rendez_vous(e) } %>

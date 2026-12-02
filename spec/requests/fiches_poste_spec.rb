@@ -15,6 +15,11 @@ RSpec.describe "Fiche de poste", type: :request do
     expect(response).to have_http_status(:ok)
     expect(c.reload.texte_poste).to eq(texte)
     expect(c.competences_poste).to eq(["Ruby", "RSpec"])
+    get candidature_path(c)
+    page_data = JSON.parse(Nokogiri::HTML(response.body).at_css("#cap-page").text)
+    expect(page_data.dig("props", "analyse")).to eq(
+      "resume_poste" => "Développement et tests.", "competences_poste" => ["Ruby", "RSpec"]
+    )
     patch path, params: { texte: texte, revision: 0 }, as: :json
     expect(response).to have_http_status(:conflict)
   end
