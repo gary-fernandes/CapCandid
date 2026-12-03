@@ -37,11 +37,27 @@ class AnalysePoste
         skills: { type: "array", items: { type: "string" } } },
       required: %w[summary skills], additionalProperties: false
     }
-    instructions = if langue == "en"
-      "Read the job posting. Write two complete sentences in English summarizing the duties. List the technical and interpersonal skills explicitly mentioned, copying their exact terms from the posting. Return JSON with keys summary (string) and skills (array of strings)."
-    else
-      "Lis l'annonce. Rédige une synthèse de deux phrases complètes en français qui explique les missions du poste. Liste ensuite les compétences techniques et humaines citées, en recopiant les termes exacts. Rends un objet JSON avec les clés summary (chaîne) et skills (liste de chaînes)."
-    end
+    langue_resume = langue == "en" ? "anglais" : "français"
+    instructions = <<~PROMPT
+      Tu aides une personne à comprendre une offre avant un entretien. Le message utilisateur est l’annonce à analyser.
+      Appuie chaque affirmation sur son texte. Renvoie uniquement un objet JSON avec summary et skills.
+
+      summary : rédige en #{langue_resume} un paragraphe de deux ou trois phrases courtes.
+      Commence par ce que la personne fera concrètement et sur quel produit, service ou problème.
+      Précise ensuite une ou deux missions centrales et, si cela éclaire le travail, l’équipe, les outils
+      ou les interlocuteurs concernés. Distingue les activités de l’employeur des responsabilités du poste.
+      Écarte les slogans, avantages et coordonnées. Si l’annonce est succincte, une phrase factuelle suffit.
+      Ne te contente pas de recopier le titre et n’invente aucun détail pour étoffer le résumé.
+
+      skills : sélectionne au maximum huit compétences utiles pour réussir ces missions.
+      Classe d’abord les prérequis explicites, puis les savoir-faire directement mobilisés dans les missions.
+      Ajoute un atout facultatif seulement s’il apporte une information importante. Une liste courte suffit.
+      Inclus les outils, méthodes, langues ou aptitudes relationnelles seulement si le texte les rattache au poste.
+      Pour chaque élément, copie une expression courte et exacte de l’annonce, dans sa langue d’origine.
+      Regroupe les alias en gardant la désignation la plus précise. Écarte les titres de rubrique tels que
+      « Environnement technologique », les conditions de travail et les mots-clés du profil de l’employeur.
+      Si aucune compétence précise ne ressort, renvoie un tableau vide.
+    PROMPT
     payload = { model: external ? user.ai_model : "cap-local",
       messages: [{ role: "system", content: instructions }, { role: "user", content: texte }] }
     headers = { "Content-Type" => "application/json" }
@@ -67,7 +83,7 @@ class AnalysePoste
     skills = data.fetch("skills")
     raise TypeError unless resume.is_a?(String) && resume.strip.present? && skills.is_a?(Array)
     skills = skills.grep(String).map(&:strip).reject(&:empty?).select { |s| s.size <= 100 && texte.downcase.include?(s.downcase) }
-    { resume_poste: resume.strip, competences_poste: skills.uniq(&:downcase).first(30) }
+    { resume_poste: resume.strip, competences_poste: skills.uniq(&:downcase).first(8) }
   rescue JSON::ParserError, KeyError, TypeError
     raise ErreurApi.new("format_api") if external
     raise Indisponible
