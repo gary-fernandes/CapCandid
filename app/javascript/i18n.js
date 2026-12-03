@@ -1,4 +1,12 @@
 const english = {
+  "Le service du fournisseur a rencontré une erreur. Réessaie dans quelques minutes.": "The provider encountered a server error. Try again in a few minutes.",
+  "La clé API est refusée. Remplace-la dans les paramètres du profil.": "The API key was rejected. Replace it in your profile settings.",
+  "Accès refusé par le fournisseur. Vérifie les autorisations de la clé et du projet pour ce modèle.": "The provider denied access. Check the key and project permissions for this model.",
+  "Modèle introuvable pour cette connexion. Vérifie son identifiant et sa disponibilité dans ton projet.": "Model unavailable for this connection. Check its ID and availability in your project.",
+  "Limite de requêtes ou quota atteint. Consulte les limites du projet associé à ta clé avant de réessayer.": "Rate limit or quota reached. Check the limits of the project linked to your key before retrying.",
+  "Le fournisseur a rejeté la requête. Vérifie que le modèle accepte les requêtes de chat.": "The provider rejected the request. Check that the model supports chat requests.",
+  "Le modèle a répondu, mais le résumé ou la liste des compétences est illisible. Réessaie.": "The model replied, but the summary or skills list could not be read. Try again.",
+  "Connexion au fournisseur impossible. Réessaie dans un instant.": "Could not reach the provider. Try again shortly.",
   "Le moteur local fonctionne sans identifiants. Choisis un fournisseur ci-dessus pour afficher son tutoriel.": "The local model needs no credentials. Select a provider above to see its setup guide.",
   "Connecter mon compte": "Connect my account",
   "Trouver ma clé API": "Find my API key",

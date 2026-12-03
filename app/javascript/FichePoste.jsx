@@ -5,6 +5,14 @@ import {Heading, chemin} from "./ui";
 import AnalyseEnregistree from "./AnalyseEnregistree";
 
 const messages = {
+  cle_api: "La clé API est refusée. Remplace-la dans les paramètres du profil.",
+  acces_api: "Accès refusé par le fournisseur. Vérifie les autorisations de la clé et du projet pour ce modèle.",
+  modele_api: "Modèle introuvable pour cette connexion. Vérifie son identifiant et sa disponibilité dans ton projet.",
+  quota_api: "Limite de requêtes ou quota atteint. Consulte les limites du projet associé à ta clé avant de réessayer.",
+  requete_api: "Le fournisseur a rejeté la requête. Vérifie que le modèle accepte les requêtes de chat.",
+  format_api: "Le modèle a répondu, mais le résumé ou la liste des compétences est illisible. Réessaie.",
+  reseau_api: "Connexion au fournisseur impossible. Réessaie dans un instant.",
+  service_api: "Le service du fournisseur a rencontré une erreur. Réessaie dans quelques minutes.",
   api: "Le fournisseur IA n’a pas pu analyser le texte. Vérifie le modèle, la clé API et le quota.",
   longueur: "Colle entre 30 et 12 000 caractères.",
   connexion_modifiee: "La connexion IA a changé. Recharge la page pour voir le modèle sélectionné.",
@@ -57,6 +65,7 @@ export default function FichePoste({candidature, analyse, ai}) {
       </form>
     </section>
     <AnalyseEnregistree analyse={resultat}>
+      {error && <p><strong>{t("Dernière analyse enregistrée")}</strong></p>}
       {texte.trim() !== resultat.texte_poste && <p>{t("Le texte a changé depuis cette analyse.")}</p>}
     </AnalyseEnregistree></>;
 }

@@ -22,6 +22,8 @@ class FichesPosteController < ApplicationController
       @candidature.update!(resultat.merge(texte_poste: texte, revision_poste: @candidature.revision_poste + 1))
     end
     render json: @candidature.slice(:texte_poste, :resume_poste, :competences_poste, :revision_poste)
+  rescue AnalysePoste::ErreurApi => error
+    render json: { erreur: error.code }, status: 502
   rescue AnalysePoste::Indisponible
     render json: { erreur: current_user.ai_provider == "local" ? "indisponible" : "api" }, status: 503
   end

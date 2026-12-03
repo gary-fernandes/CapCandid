@@ -36,6 +36,21 @@ RSpec.describe "Connexion IA du profil", type: :request do
       expect(user.ai_provider).to eq("local")
     end
 
+    it "signale une indisponibilité du fournisseur et conserve le résumé enregistré" do
+      patch parametres_ia_path, params: params_ia, as: :json
+      candidature = user.candidatures.create!(entreprise: "Iris", poste: "Dev", resume_poste: "Résumé précédent")
+      client = instance_double(Net::HTTP).as_null_object
+      allow(Net::HTTP).to receive(:new).and_return(client)
+      allow(client).to receive(:post).and_return(Net::HTTPServiceUnavailable.new("1.1", "503", "Unavailable"))
+      patch candidature_fiche_poste_path(candidature), params: {
+        texte: "Maintenir une application Ruby et ses tests.", revision: 0,
+        provider: params_ia[:provider], model: params_ia[:model]
+      }, as: :json
+      expect(response.parsed_body).to eq("erreur" => "service_api")
+      expect(candidature.reload.resume_poste).to eq("Résumé précédent")
+      expect(candidature.revision_poste).to eq(0)
+    end
+
     [
       ["OpenRouter", "example/model", "openrouter.ai", "/api/v1/chat/completions"],
       ["Google Gemini", "gemini-test", "generativelanguage.googleapis.com", "/v1beta/openai/chat/completions"]
