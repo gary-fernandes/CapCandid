@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import GuideApi from "./GuideApi";
 import {t} from "./i18n";
 
 export default function ConnexionIa({ai, providers, onSave}) {
@@ -44,7 +45,9 @@ export default function ConnexionIa({ai, providers, onSave}) {
         <option value="local">{t("Moteur local")}</option>
         {providers.map(name => <option key={name}>{name}</option>)}
       </select></label>
+      {local && <small>{t("Le moteur local fonctionne sans identifiants. Choisis un fournisseur ci-dessus pour afficher son tutoriel.")}</small>}
       {!local && <>
+        <GuideApi provider={provider}/>
         <label>{t("Identifiant du modèle")}<input value={model} required maxLength={200}
           onChange={e => setModel(e.target.value)}/></label>
         <label>{t("Clé API")}<input type="password" autoComplete="new-password" value={key}
