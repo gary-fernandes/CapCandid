@@ -2,6 +2,7 @@ module ApplicationHelper
   def react_page(screen, title, **props)
     content_for :title, title
     data = { screen: screen, title: title, email: current_user&.email,
+             ai: current_user&.ai_preferences, providers: User::AI_ENDPOINTS.keys,
              alert: flash[:alert], notice: flash[:notice], props: props }
     tag.script(raw(json_escape(data.to_json)), id: "cap-page", type: "application/json")
   end

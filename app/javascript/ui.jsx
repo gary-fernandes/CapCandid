@@ -1,3 +1,4 @@
+import ConnexionIa from "./ConnexionIa";
 import {t} from "./i18n";
 import React, {useEffect, useRef, useState} from "react";
 
@@ -69,7 +70,7 @@ function LanguagePicker({language, changeLanguage}) {
   </div>;
 }
 
-function AccountMenu({email, language, theme, changeLanguage, changeTheme}) {
+function AccountMenu({settings, email, language, theme, changeLanguage, changeTheme}) {
   const [open, setOpen] = useState(false);
   const [panel, setPanel] = useState(null);
   const container = useRef(null);
@@ -111,13 +112,14 @@ function AccountMenu({email, language, theme, changeLanguage, changeTheme}) {
           <option value="fr">Français</option><option value="en">English</option></select></label>
         <label>{t("Thème")}<select value={theme} onChange={changeTheme}>
           <option value="light">{t("Mode jour")}</option><option value="dark">{t("Mode nuit")}</option></select></label>
+        <ConnexionIa {...settings}/>
       </>}
       <form method="dialog"><button className="button">{t("Fermer")}</button></form>
     </dialog>
   </div>;
 }
 
-export function Header({email, screen, language, theme, changeLanguage, changeTheme}) {
+export function Header({settings, email, screen, language, theme, changeLanguage, changeTheme}) {
   return <header><div className="bar">
     <a className="brand" aria-label={t("Cap, accueil")} href="/"><span className="logo" aria-hidden="true">◒</span> cap<span className="branddot">.</span></a>
     {email && <nav aria-label={t("Navigation principale")}>
@@ -129,7 +131,7 @@ export function Header({email, screen, language, theme, changeLanguage, changeTh
       <button type="button" aria-label={t(theme === "dark" ? "Mode jour" : "Mode nuit")} title={t(theme === "dark" ? "Mode jour" : "Mode nuit")} onClick={changeTheme}>
         <Icon name={theme === "dark" ? "sun" : "moon"}/>
       </button>
-      {email && <AccountMenu {...{email, language, theme, changeLanguage, changeTheme}}/>}
+      {email && <AccountMenu {...{settings, email, language, theme, changeLanguage, changeTheme}}/>}
     </div>
   </div></header>;
 }

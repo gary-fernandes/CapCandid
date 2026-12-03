@@ -10,7 +10,11 @@ class FichesPosteController < ApplicationController
     revision = params[:revision]
     return render json: { erreur: "conflit" }, status: 409 unless revision.to_s == @candidature.revision_poste.to_s
 
-    resultat = AnalysePoste.call(texte, cookies[:cap_lang])
+    if current_user.ai_provider != "local" && [params[:provider], params[:model]] != [current_user.ai_provider, current_user.ai_model]
+      return render json: { erreur: "connexion_modifiee" }, status: 409
+    end
+
+    resultat = AnalysePoste.call(texte, cookies[:cap_lang], current_user)
     @candidature.with_lock do
       if @candidature.revision_poste.to_s != revision.to_s
         return render json: { erreur: "conflit" }, status: 409
@@ -19,7 +23,7 @@ class FichesPosteController < ApplicationController
     end
     render json: @candidature.slice(:texte_poste, :resume_poste, :competences_poste, :revision_poste)
   rescue AnalysePoste::Indisponible
-    render json: { erreur: "indisponible" }, status: 503
+    render json: { erreur: current_user.ai_provider == "local" ? "indisponible" : "api" }, status: 503
   end
 
   private

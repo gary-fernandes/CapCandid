@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   get "inscription", to: "registrations#new"
   post "inscription", to: "registrations#create"
   get "up", to: "rails/health#show"
+  patch "parametres/ia", to: "connexions_ia#update"
   root "dashboard#index"
   resources :candidatures, except: :destroy do
     resource :fiche_poste, only: %i[show update], controller: "fiches_poste"

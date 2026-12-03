@@ -16,7 +16,8 @@ const screens = {
   inscription: Compte, connexion: Compte
 };
 
-function App({screen, title, email, alert, notice, props}) {
+function App({screen, title, email, ai: initialAi, providers, alert, notice, props}) {
+  const [ai, setAi] = useState(initialAi);
   const [language, setLanguage] = useState(document.documentElement.lang);
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
   const pageTitle = screen === "fiche" ? title : t(title);
@@ -36,10 +37,10 @@ function App({screen, title, email, alert, notice, props}) {
   }
   const entrance = useEntrance(screen);
   const Screen = screens[screen];
-  return <><Header email={email} screen={screen} language={language} theme={theme} changeLanguage={changeLanguage} changeTheme={changeTheme}/><main ref={entrance}>
+  return <><Header settings={{ai, providers, onSave: setAi}} email={email} screen={screen} language={language} theme={theme} changeLanguage={changeLanguage} changeTheme={changeTheme}/><main ref={entrance}>
     {alert && <p role="alert" className="notice">{t(alert)}</p>}
     {notice && <p role="status" className="notice">{t(notice)}</p>}
-    <Screen {...props} title={pageTitle} screen={screen}/>
+    <Screen {...props} ai={ai} title={pageTitle} screen={screen}/>
   </main></>;
 }
 

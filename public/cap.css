@@ -738,3 +738,7 @@ html[data-theme=dark] .account-actions button:hover { background: var(--control)
 .analyse-poste .skill-list { margin: 8px 0 0; }
 .analyse-poste .skill-list li { background: #f0e9f6; color: #4a3558; }
 html[data-theme=dark] .analyse-poste .skill-list li { background: #493853; color: #f6e8ff; }
+.account-panel .ai-settings { border-top: 1px solid var(--line); padding-top: 16px; }
+.ai-settings fieldset { display: grid; gap: 12px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.ai-settings fieldset label { margin: 0; }
+.account-panel .ai-settings input, .account-panel .ai-settings select { width: 100%; }
