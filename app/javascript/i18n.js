@@ -1,4 +1,7 @@
 const english = {
+  "Si Gemini est indisponible, le moteur local prend le relais.": "If Gemini is unavailable, the local model takes over.",
+  "Gemini et le moteur local sont indisponibles. Ton texte est conservé dans ce formulaire.": "Gemini and the local model are unavailable. Your text is still in this form.",
+  "Analyse enregistrée avec le moteur local après l’échec de Gemini.": "Analysis saved using the local model after Gemini failed.",
   "Le service du fournisseur a rencontré une erreur. Réessaie dans quelques minutes.": "The provider encountered a server error. Try again in a few minutes.",
   "La clé API est refusée. Remplace-la dans les paramètres du profil.": "The API key was rejected. Replace it in your profile settings.",
   "Accès refusé par le fournisseur. Vérifie les autorisations de la clé et du projet pour ce modèle.": "The provider denied access. Check the key and project permissions for this model.",

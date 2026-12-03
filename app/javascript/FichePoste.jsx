@@ -13,6 +13,7 @@ const messages = {
   format_api: "Le modèle a répondu, mais le résumé ou la liste des compétences est illisible. Réessaie.",
   reseau_api: "Connexion au fournisseur impossible. Réessaie dans un instant.",
   service_api: "Le service du fournisseur a rencontré une erreur. Réessaie dans quelques minutes.",
+  secours_indisponible: "Gemini et le moteur local sont indisponibles. Ton texte est conservé dans ce formulaire.",
   api: "Le fournisseur IA n’a pas pu analyser le texte. Vérifie le modèle, la clé API et le quota.",
   longueur: "Colle entre 30 et 12 000 caractères.",
   connexion_modifiee: "La connexion IA a changé. Recharge la page pour voir le modèle sélectionné.",
@@ -40,7 +41,8 @@ export default function FichePoste({candidature, analyse, ai}) {
         body: JSON.stringify({texte, provider: ai.provider, model: ai.model, revision: resultat.revision_poste})
       });
       if (response.redirected) { setError("session"); return; }
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
+      if (!data) { setError(response.status >= 500 ? "reseau_api" : "erreur"); return; }
       if (response.ok) {
         setResultat(data);
         window.location.assign(chemin(candidature.id) + "#analyse-poste");
@@ -61,6 +63,7 @@ export default function FichePoste({candidature, analyse, ai}) {
         <div><button className="button" disabled={pending || texte.trim().length < 30}>
           {t(pending ? "Analyse en cours…" : "Analyser la fiche")}</button></div>
         <small role="status">{ai.provider === "local" ? t("Analyse locale, sans clé API.") : t("Le texte de l’annonce sera envoyé à") + " " + ai.provider + " · " + ai.model}</small>
+        {ai.provider === "Google Gemini" && <small>{t("Si Gemini est indisponible, le moteur local prend le relais.")}</small>}
         {error && <p className="notice" role="alert">{t(messages[error] || messages.erreur)}</p>}
       </form>
     </section>

@@ -51,6 +51,21 @@ RSpec.describe "Connexion IA du profil", type: :request do
       expect(candidature.revision_poste).to eq(0)
     end
 
+    it "termine et sauvegarde l’analyse locale après une panne Gemini" do
+      patch parametres_ia_path, params: params_ia.merge(provider: "Google Gemini"), as: :json
+      candidature = user.candidatures.create!(entreprise: "Iris", poste: "Dev")
+      texte = "Maintenir une application Ruby et ses tests."
+      expect(AnalysePoste).to receive(:call).with(texte, nil, user).ordered.and_raise(AnalysePoste::ErreurApi.new("service_api"))
+      expect(AnalysePoste).to receive(:call).with(texte, nil).ordered.and_return(resume_poste: "Maintenance.", competences_poste: ["Ruby"])
+      patch candidature_fiche_poste_path(candidature), params: {
+        texte: texte, revision: 0, provider: "Google Gemini", model: params_ia[:model]
+      }, as: :json
+      expect(response).to have_http_status(:ok)
+      expect(candidature.reload.competences_poste).to eq(["Ruby"])
+      expect(user.reload.ai_provider).to eq("Google Gemini")
+      expect(flash[:notice]).to include("moteur local")
+    end
+
     [
       ["OpenRouter", "example/model", "openrouter.ai", "/api/v1/chat/completions"],
       ["Google Gemini", "gemini-test", "generativelanguage.googleapis.com", "/v1beta/openai/chat/completions"]

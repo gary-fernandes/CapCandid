@@ -31,7 +31,7 @@ class AnalysePoste
     client = Net::HTTP.new(uri.host, uri.port, nil)
     client.use_ssl = external == true
     client.open_timeout = 4
-    client.read_timeout = 180
+    client.read_timeout = user&.ai_provider == "Google Gemini" ? 30 : 180
     schema = {
       type: "object", properties: { summary: { type: "string" },
         skills: { type: "array", items: { type: "string" } } },
