@@ -60,7 +60,7 @@ Pour activer le déploiement, connecter le dépôt GitHub à un nouveau **Bluepr
 
 Dans une candidature, ouvrir **Fiche de poste**, coller l’annonce puis cliquer sur **Analyser la fiche**. Le texte, le mini-résumé et les compétences extraites sont enregistrés ensemble dans PostgreSQL. L’analyse suit la langue choisie dans Cap. Les compétences sont vérifiées dans le texte source.
 
-Dans **Mon compte → Paramètres → Analyse des fiches de poste**, choisir OpenRouter, Groq, OpenAI ou Mistral, saisir l’identifiant du modèle fourni par son catalogue et sa clé API, puis enregistrer. L’annonce est transmise au fournisseur choisi au clic sur **Analyser la fiche**. Le modèle doit accepter les requêtes de chat et pouvoir répondre en JSON. Les clés sont chiffrées avec un secret dérivé de `secret_key_base`. Conserver ce secret lors des redéploiements. Repasser en mode local efface la clé du profil.
+Dans **Mon compte → Paramètres → Analyse des fiches de poste**, choisir Google Gemini, OpenRouter, Groq, OpenAI ou Mistral, saisir l’identifiant du modèle fourni par son catalogue et sa clé API, puis enregistrer. L’annonce est transmise au fournisseur choisi au clic sur **Analyser la fiche**. Le modèle doit accepter les requêtes de chat et pouvoir répondre en JSON. Les clés sont chiffrées avec un secret dérivé de `secret_key_base`. Conserver ce secret lors des redéploiements. Repasser en mode local efface la clé du profil.
 
 Par défaut, le moteur tourne sur la même machine que Rails. Installer le serveur [llama.cpp](https://github.com/ggml-org/llama.cpp) et télécharger le fichier Q4_K_M du [modèle Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF). Démarrer le moteur avant la première analyse :
 

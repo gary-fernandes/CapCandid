@@ -11,6 +11,7 @@ class User < ApplicationRecord
 
   AI_ENDPOINTS = {
     "OpenRouter" => "https://openrouter.ai/api/v1/chat/completions",
+    "Google Gemini" => "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
     "Groq" => "https://api.groq.com/openai/v1/chat/completions",
     "OpenAI" => "https://api.openai.com/v1/chat/completions",
     "Mistral" => "https://api.mistral.ai/v1/chat/completions"

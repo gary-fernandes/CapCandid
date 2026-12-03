@@ -36,25 +36,30 @@ RSpec.describe "Connexion IA du profil", type: :request do
       expect(user.ai_provider).to eq("local")
     end
 
-    it "envoie le texte et le modèle au fournisseur sélectionné et garde le résultat sur la fiche" do
-      patch parametres_ia_path, params: params_ia, as: :json
-      candidature = user.candidatures.create!(entreprise: "Iris", poste: "Dev")
-      texte = "Développer une application en Ruby et maintenir ses tests."
-      client = instance_double(Net::HTTP).as_null_object
-      expect(Net::HTTP).to receive(:new).with("openrouter.ai", 443, nil).and_return(client)
-      expect(client).to receive(:use_ssl=).with(true)
-      reply = Net::HTTPOK.new("1.1", "200", "OK")
-      allow(reply).to receive(:body).and_return({choices: [{message: {content: {summary: "Développement.", skills: ["Ruby"]}.to_json}}]}.to_json)
-      expect(client).to receive(:post) do |path, body, headers|
-        expect(path).to eq("/api/v1/chat/completions")
-        expect(headers["Authorization"]).to eq("Bearer test-key-123")
-        expect(JSON.parse(body)).to include("model" => "example/model")
-        expect(JSON.parse(body)["messages"].last["content"]).to eq(texte)
-        reply
+    [
+      ["OpenRouter", "example/model", "openrouter.ai", "/api/v1/chat/completions"],
+      ["Google Gemini", "gemini-test", "generativelanguage.googleapis.com", "/v1beta/openai/chat/completions"]
+    ].each do |provider, model, host, endpoint|
+      it "analyse avec #{provider} et enregistre le résultat sur la fiche" do
+        patch parametres_ia_path, params: params_ia.merge(provider: provider, model: model), as: :json
+        candidature = user.candidatures.create!(entreprise: "Iris", poste: "Dev")
+        texte = "Développer une application en Ruby et maintenir ses tests."
+        client = instance_double(Net::HTTP).as_null_object
+        expect(Net::HTTP).to receive(:new).with(host, 443, nil).and_return(client)
+        expect(client).to receive(:use_ssl=).with(true)
+        reply = Net::HTTPOK.new("1.1", "200", "OK")
+        allow(reply).to receive(:body).and_return({choices: [{message: {content: {summary: "Développement.", skills: ["Ruby"]}.to_json}}]}.to_json)
+        expect(client).to receive(:post) do |path, body, headers|
+          expect(path).to eq(endpoint)
+          expect(headers["Authorization"]).to eq("Bearer test-key-123")
+          expect(JSON.parse(body)).to include("model" => model)
+          expect(JSON.parse(body)["messages"].last["content"]).to eq(texte)
+          reply
+        end
+        patch candidature_fiche_poste_path(candidature), params: { texte: texte, revision: 0, provider: provider, model: model }, as: :json
+        expect(response).to have_http_status(:ok)
+        expect(candidature.reload.competences_poste).to eq(["Ruby"])
       end
-      patch candidature_fiche_poste_path(candidature), params: { texte: texte, revision: 0, provider: "OpenRouter", model: "example/model" }, as: :json
-      expect(response).to have_http_status(:ok)
-      expect(candidature.reload.competences_poste).to eq(["Ruby"])
     end
   end
 end
