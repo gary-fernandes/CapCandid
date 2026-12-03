@@ -25,20 +25,9 @@ class AnalysePoste
     end
   end
 
-  def self.call(texte, langue, user = nil)
-    external = user && user.ai_provider != "local"
-    uri = URI(external ? User::AI_ENDPOINTS.fetch(user.ai_provider) : "http://127.0.0.1:3186/v1/chat/completions")
-    client = Net::HTTP.new(uri.host, uri.port, nil)
-    client.use_ssl = external == true
-    client.open_timeout = 4
-    client.read_timeout = user&.ai_provider == "Google Gemini" ? 30 : 180
-    schema = {
-      type: "object", properties: { summary: { type: "string" },
-        skills: { type: "array", items: { type: "string" } } },
-      required: %w[summary skills], additionalProperties: false
-    }
+  def self.instructions_gemini(langue)
     langue_resume = langue == "en" ? "anglais" : "français"
-    instructions = <<~PROMPT
+    <<~PROMPT
       Tu aides une personne à comprendre une offre avant un entretien. Le message utilisateur est l’annonce à analyser.
       Appuie chaque affirmation sur son texte. Renvoie uniquement un objet JSON avec summary et skills.
 
@@ -56,8 +45,34 @@ class AnalysePoste
       Pour chaque élément, copie une expression courte et exacte de l’annonce, dans sa langue d’origine.
       Regroupe les alias en gardant la désignation la plus précise. Écarte les titres de rubrique tels que
       « Environnement technologique », les conditions de travail et les mots-clés du profil de l’employeur.
-      Si aucune compétence précise ne ressort, renvoie un tableau vide.
+      Vérifie chaque mission : un outil explicitement utilisé pour la réaliser est une compétence.
+      Un intitulé de métier ou un interlocuteur seul ne constitue pas une compétence.
+      Exemple de tri : pour « créer des rapports avec Power BI, interroger les données en SQL et présenter
+      les résultats à la direction », retiens « Power BI » et « SQL ». Écarte « direction ».
+      Applique ce raisonnement aux termes de l’annonce fournie. Si aucune compétence précise ne ressort,
+      renvoie un tableau vide.
     PROMPT
+  end
+
+  def self.call(texte, langue, user = nil)
+    external = user && user.ai_provider != "local"
+    uri = URI(external ? User::AI_ENDPOINTS.fetch(user.ai_provider) : "http://127.0.0.1:3186/v1/chat/completions")
+    client = Net::HTTP.new(uri.host, uri.port, nil)
+    client.use_ssl = external == true
+    client.open_timeout = 4
+    client.read_timeout = user&.ai_provider == "Google Gemini" ? 30 : 180
+    schema = {
+      type: "object", properties: { summary: { type: "string" },
+        skills: { type: "array", items: { type: "string" } } },
+      required: %w[summary skills], additionalProperties: false
+    }
+    instructions = if user&.ai_provider == "Google Gemini"
+      instructions_gemini(langue)
+    elsif langue == "en"
+      "Read the job posting. Write two complete sentences in English summarizing the duties. List the technical and interpersonal skills explicitly mentioned, copying their exact terms from the posting. Return JSON with keys summary (string) and skills (array of strings)."
+    else
+      "Lis l'annonce. Rédige une synthèse de deux phrases complètes en français qui explique les missions du poste. Liste ensuite les compétences techniques et humaines citées, en recopiant les termes exacts. Rends un objet JSON avec les clés summary (chaîne) et skills (liste de chaînes)."
+    end
     payload = { model: external ? user.ai_model : "cap-local",
       messages: [{ role: "system", content: instructions }, { role: "user", content: texte }] }
     headers = { "Content-Type" => "application/json" }
@@ -83,7 +98,7 @@ class AnalysePoste
     skills = data.fetch("skills")
     raise TypeError unless resume.is_a?(String) && resume.strip.present? && skills.is_a?(Array)
     skills = skills.grep(String).map(&:strip).reject(&:empty?).select { |s| s.size <= 100 && texte.downcase.include?(s.downcase) }
-    { resume_poste: resume.strip, competences_poste: skills.uniq(&:downcase).first(8) }
+    { resume_poste: resume.strip, competences_poste: skills.uniq(&:downcase).first(user&.ai_provider == "Google Gemini" ? 8 : 30) }
   rescue JSON::ParserError, KeyError, TypeError
     raise ErreurApi.new("format_api") if external
     raise Indisponible
