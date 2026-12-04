@@ -19,13 +19,13 @@ export function Fiche({candidature: c, entretiens, analyse}) {
     <Heading title={c.entreprise} subtitle={<span data-stage={c.etape}>{t(c.etape)}</span>}><a className="secondary" href={path+"/edit"}>{t("Modifier")}</a></Heading>
     <p>{c.poste}</p>
     <DossierNav id={c.id}/>
-    <AnalyseEnregistree analyse={analyse} link={<a href={path + "/fiche_poste"}>{t("Voir le texte original")}</a>}/>
     {[c.contrat,c.organisation,c.lieu,c.remuneration,c.source,c.date_envoi,c.notes].some(Boolean) &&
       <Panel title={t("Détails de la candidature")}><dl className="opportunity-details">
         {Object.entries({"Contrat":t(c.contrat),"Organisation":t(c.organisation),"Lieu":c.lieu,"Rémunération":c.remuneration,
           "Source":c.source,"Date de candidature":dateFr(c.date_envoi),"Notes personnelles":c.notes}).filter(([,v]) => v)
           .map(([label,value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}
       </dl></Panel>}
+    <AnalyseEnregistree analyse={analyse} link={<a href={path + "/fiche_poste"}>{t("Voir le texte original")}</a>}/>
     {c.action_a_faire && <Panel title={t("Prochaine action")}><p>{c.action_a_faire} {dateFr(c.action_prevue)}</p>
       <Form action={path} method="patch"><input type="hidden" name="candidature[action_a_faire]" value=""/>
         <input type="hidden" name="candidature[action_prevue]" value=""/><button className="complete-action"><Icon name="check"/>{t("Marquer comme faite")}</button></Form></Panel>}
